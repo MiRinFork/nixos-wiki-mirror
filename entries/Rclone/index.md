@@ -173,4 +173,22 @@ in {
 }
 ```
 
+## Known issues
+
+### google drive oauth
+
+As rclone saves and updates the auth token in the .conf file it can't be managed from nix as it needs to be writable by rclone.
+
+On dual boot systems it could be that time.hardwareClockInLocalTime is set to true. Make sure that it is set to false. Otherwise you will see a warning from rclone that your time isn't in sync with the oauth server and your token will not be automatically renewed. (At the time of writing a token is valid for ~24 hours.)
+
+``` nixos
+time.hardwareClockInLocalTime = false;
+```
+
+On the Windows system you set a registry key to correct the time. (Use the PowerShell with Administrator rights.)
+
+``` powershell
+Reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /t REG_DWORD /d 1 /f
+```
+
 <a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a> <a href="Category:CLI_Applications" class="wikilink" title="Category:CLI Applications">Category:CLI Applications</a> <a href="Category:Backup" class="wikilink" title="Category:Backup">Category:Backup</a>

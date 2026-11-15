@@ -68,6 +68,10 @@ The device boots NixOS.
 
 In order to boot you need to disable Secure Boot. To do that, press F2 during boot and go into the "Administer Secure Boot" menu.
 
+### Brightness keys not working in KDE Plasma
+
+If the brightness keys (`F7` and `F8`) do nothing in KDE Plasma and cannot be bound to a shortcut, check that the Framework "Consumer Control" input device has not been disabled in System Settings \> Input Devices \> Mouse. Plasma lists some devices there that are not mice, and disabling this one stops the brightness keys from working. Re-enabling it restores them.[^1]
+
 ## Configuration
 
 Framework-specific NixOS hardware options are bundled within the [nixos-hardware](https://github.com/NixOS/nixos-hardware) project. Also consider checking the <a href="Laptop" class="wikilink" title="Laptop">Laptop</a> page for laptop specific behavior, such as what action to take when the lid is closed.
@@ -97,7 +101,7 @@ Use an installer with Linux kernel 6.12 or later (at least NixOS Release 25.05 /
 
 ### AMD 7040 Series
 
-It is recommended to use [power-profiles-daemon](https://search.nixos.org/options?show=services.power-profiles-daemon.enable) over <a href="Laptop#TLP" class="wikilink" title="tlp"><code>tlp</code></a> for the AMD framework. If standby power consumption is too high (multiple watts) ensure the BIOS version is at least [3.05](https://community.frame.work/t/framework-laptop-13-ryzen-7040-bios-3-05-release-and-driver-bundle/48276)[^1].
+It is recommended to use [power-profiles-daemon](https://search.nixos.org/options?show=services.power-profiles-daemon.enable) over <a href="Laptop#TLP" class="wikilink" title="tlp"><code>tlp</code></a> for the AMD framework. If standby power consumption is too high (multiple watts) ensure the BIOS version is at least [3.05](https://community.frame.work/t/framework-laptop-13-ryzen-7040-bios-3-05-release-and-driver-bundle/48276)[^2].
 
 - NixOS Hardware module for flakes: `nixos-hardware.nixosModules.framework-13-7040-amd`
 - NixOS Hardware module for channels: `<nixos-hardware/framework/13-inch/7040-amd>`
@@ -129,4 +133,6 @@ Check the [nixos-hardware](https://github.com/NixOS/nixos-hardware/tree/master/f
 
 <a href="Category:_Incomplete" class="wikilink" title="Category: Incomplete">Category: Incomplete</a>
 
-[^1]: <https://community.frame.work/t/framework-laptop-13-ryzen-7040-bios-3-05-release-and-driver-bundle/48276/239>
+[^1]: [KDE Bug 528272: Brightness Keys Unrecognized on Framework Laptop 13](https://bugs.kde.org/show_bug.cgi?id=528272)
+
+[^2]: <https://community.frame.work/t/framework-laptop-13-ryzen-7040-bios-3-05-release-and-driver-bundle/48276/239>

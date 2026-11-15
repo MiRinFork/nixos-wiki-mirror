@@ -43,4 +43,4 @@ However, if you want to configure per user, you could use <a href="Home_Manager"
 - [Arch Wiki page on tmux](https://wiki.archlinux.org/index.php/Tmux)
 - [tmux repository](https://github.com/tmux/tmux)
 
-<a href="Category:CLI_Applications" class="wikilink" title="Category:CLI Applications">Category:CLI Applications</a>
+<a href="Category:TUI_Applications" class="wikilink" title="Category:TUI Applications">Category:TUI Applications</a>

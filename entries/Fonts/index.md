@@ -81,23 +81,19 @@ $ fc-list -v | grep -i source
 
 ``` nix
 { pkgs ? import <nixpkgs> {} }:
-let
-  fontsConf = pkgs.makeFontsConf {
-    fontDirectories = [
-      # your needed fonts here, e.g.:
-      pkgs.font-awesome
-      pkgs.atkinson-hyperlegible-next
-    ];
-  };
-in
   pkgs.mkShell {
+    env.FONTCONFIG_FILE = pkgs.makeFontsConf {
+      fontDirectories = [
+        # your needed fonts here, e.g.:
+        pkgs.font-awesome
+        pkgs.atkinson-hyperlegible-next
+      ];
+      includes = [ ]; # Comment if you want to include fonts installed in NixOS
+    };
     packages = with pkgs; [
       # your font-dependent packages, e.g.:
       typst
     ];
-    shellHook = ''
-      export FONTCONFIG_FILE="${fontsConf}"
-    '';
   }
 ```
 

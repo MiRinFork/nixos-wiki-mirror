@@ -23,9 +23,11 @@ services.pihole-ftl = {
 
 Test if it's working
 
-    $ systemctl status pihole-ftl.service
-    $ nslookup nixos.org localhost
-    $ nslookup hostname.domain localhost
+``` console
+$ systemctl status pihole-ftl.service
+$ nslookup nixos.org localhost
+$ nslookup hostname.domain localhost
+```
 
 ## Adding lists and enabling web interface
 

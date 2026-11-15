@@ -57,7 +57,9 @@ Peripheral support depends on the selected kernel, device tree, firmware, and bo
 
 For the Zero 2 W, Pi 3, and Pi 4 families, download a current AArch64 SD image from the <a href="NixOS_on_ARM/Installation#SD_card_images_(SBCs_and_similar_platforms)" class="wikilink" title="ARM installation page">ARM installation page</a>. For Pi 5, use a `nixos-unstable` image containing PR \#537862. NixOS 26.05 images do not contain the required boot files.[^4] The standard installation path uses an ARM SD image rather than the PC-oriented NixOS ISO. UEFI is a separate advanced setup.
 
-Write the decompressed image to a microSD card as described on the ARM installation page. Check the destination device carefully because writing the image erases it. The SD image contains a mutable NixOS system, so after the first boot you can create a configuration and use `nixos-rebuild` without running a separate installer.
+Write the decompressed image to a microSD card as described on the ARM installation page. Check the destination device carefully because writing the image erases it.
+
+The SD image contains a mutable NixOS system, so after the first boot you can create a configuration (for example with `nixos-generate-config` - don't forget to add a user and set a root password) and use `nixos-rebuild` without running a separate installer.
 
 The stock image uses the generic NixOS kernel. Import a board profile if you need the Raspberry Pi downstream kernel or the board-specific options described below.
 

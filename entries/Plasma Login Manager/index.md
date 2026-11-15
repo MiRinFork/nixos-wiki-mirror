@@ -2,7 +2,7 @@
 
 <!-- Source page: Plasma Login Manager -->
 
-[Plasma Login Manager (PLM)](https://invent.kde.org/plasma/plasma-login-manager) is a fork of <a href="SDDM" class="wikilink" title="SDDM">SDDM</a> for <a href="KDE_Plasma" class="wikilink" title="KDE Plasma">KDE Plasma</a>. PLM is only available in NixOS 26.05 or above.
+[Plasma Login Manager (PLM)](https://invent.kde.org/plasma/plasma-login-manager) is a fork of <a href="SDDM" class="wikilink" title="SDDM">SDDM</a> for <a href="KDE_Plasma" class="wikilink" title="KDE Plasma">KDE Plasma</a>, available since NixOS 26.05.
 
 ## Installation
 

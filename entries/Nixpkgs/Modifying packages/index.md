@@ -18,10 +18,12 @@ This one is quick and easy to understand, but not something you can build on.
 
 Let's add a patch to GNU hello by duplicating its definition. In the NixPkgs repository, hello can be found in `pkgs/applications/misc/hello/default.nix`, but it is not an expression that can be built directly with `nix-build` or `nix-env -i`. Its dependencies need to be injected, so let's wrap it in `callPackage`
 
-    let pkgs = import <nixpkgs> {};
-    in pkgs.callPackage (
-      # whatever is in hello.nix
-    ) {}
+``` nix
+let pkgs = import <nixpkgs> {};
+in pkgs.callPackage (
+  # whatever is in hello.nix
+) {}
+```
 
 This is a Nix expression you can build, install, or base a Nix shell on.
 

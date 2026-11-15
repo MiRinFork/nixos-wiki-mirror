@@ -129,7 +129,6 @@ Below is an example service unit with annotations explaining the configuration s
       # Should be limited to only the paths that are required to be
       # r/w.
       BindPaths = [
-        "/var/lib/coolService"
         cfg.sharedDirectory
       ];
 

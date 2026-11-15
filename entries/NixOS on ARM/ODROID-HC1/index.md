@@ -74,5 +74,7 @@ To use the SATA disk in stage1, for example to move the Nix store off of the Mic
 
 To use a network connection, for example for remotely unlocking an encrypted root partition, add this to your configuration:
 
-    boot.initrd.kernelModules = [ "r8152" ];
-    boot.initrd.preLVMCommands = lib.mkBefore "waitDevice /sys/class/net/eth0";
+``` nix
+boot.initrd.kernelModules = [ "r8152" ];
+boot.initrd.preLVMCommands = lib.mkBefore "waitDevice /sys/class/net/eth0";
+```

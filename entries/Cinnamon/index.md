@@ -30,4 +30,10 @@ services.gnome.gnome-online-accounts.enable = true;
 
 This issue can be fixed by adding an environment variable to your session. Insert this in to your configuration. After logging out and logging back in this issue shall be resolved.
 
+## Known Issues
+
+### Cinnamon doesn't automaticly update app menu list after adding/removing apps.
+
+Apps may not appear in the menu after rebuilding nixos, more info [here](https://github.com/NixOS/nixpkgs/issues/12757). To fix this you can open the "Run a Command" menu via hitting `alt+f2` and typing `r` to restart cinnamon, or simply logging out and back in.
+
 <a href="Category:Desktop_environment" class="wikilink" title="Category:Desktop environment">Category:Desktop environment</a>

@@ -20,9 +20,11 @@ services.unbound = {
 
 Test if it's working
 
-    $ nslookup nixos.org localhost
-    $ systemctl status unbound.service
-    $ cat /etc/unbound/unbound.conf
+``` console
+$ nslookup nixos.org localhost
+$ systemctl status unbound.service
+$ cat /etc/unbound/unbound.conf
+```
 
 If during the configuration our computer stops resolving DNS and we lose connectivity, we can manually set the line `nameserver 9.9.9.9` doing `sudo nano /etc/resolv.conf`. Now we can rebuild our system.
 

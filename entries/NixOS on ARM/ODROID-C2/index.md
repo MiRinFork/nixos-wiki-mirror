@@ -82,10 +82,12 @@ and then boot the sdcard.
 
 Once booted, partition your on-board emmc like:
 
-    Device         Boot    Start      End  Sectors  Size Id Type
-    /dev/mmcblk0p1          2048   264191   262144  128M  c W95 FAT32 (LBA)
-    /dev/mmcblk0p2 *      264192 50595839 50331648   24G 83 Linux
-    /dev/mmcblk0p3      50595840 61071359 10475520    5G 83 Linux
+``` text
+Device         Boot    Start      End  Sectors  Size Id Type
+/dev/mmcblk0p1          2048   264191   262144  128M  c W95 FAT32 (LBA)
+/dev/mmcblk0p2 *      264192 50595839 50331648   24G 83 Linux
+/dev/mmcblk0p3      50595840 61071359 10475520    5G 83 Linux
+```
 
 note \*\*p2\*\* is bootable.
 
@@ -103,11 +105,13 @@ $ reboot
 
 I used minicom to access the serial console:
 
-    $ cat /etc/minirc.odroid-c2 
-    # Machine-generated file - use "minicom -s" to change parameters.
-    pu port             /dev/ttyUSB0
-    pu lock             /var/lock
-    pu rtscts           No
+``` console
+$ cat /etc/minirc.odroid-c2 
+# Machine-generated file - use "minicom -s" to change parameters.
+pu port             /dev/ttyUSB0
+pu lock             /var/lock
+pu rtscts           No
+```
 
 then run `sudo minicom` to access the console.
 

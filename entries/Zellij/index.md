@@ -68,4 +68,4 @@ Plugins use a wrapper for additional post-processing, like stripping unnecessary
 
 - [Zellij documentation](https://zellij.dev/documentation/)
 
-<a href="Category:CLI_Applications" class="wikilink" title="Category:CLI Applications">Category:CLI Applications</a>
+<a href="Category:TUI_Applications" class="wikilink" title="Category:TUI Applications">Category:TUI Applications</a>

@@ -113,17 +113,15 @@ See the [sway-input man page](https://www.mankier.com/5/sway-input) for options.
 
 #### With programs.sway
 
-\<syntaxhighlight lang="nix\> {
-
-` programs.sway.extraPackages = with pkgs; [`  
-`   adwaita-icon-theme # mouse cursor and icons`  
-`   gnome-themes-extra # dark adwaita theme`  
-`   ...`  
-` ];`
-
+``` nix
+{
+  programs.sway.extraPackages = with pkgs; [
+    adwaita-icon-theme # mouse cursor and icons
+    gnome-themes-extra # dark adwaita theme
+    ...
+  ];
 }
-
-</syntaxhighlight>
+```
 
 In ~/.config/sway/config
 
@@ -137,33 +135,31 @@ Using <a href="Home_Manager" class="wikilink" title="Home Manager">Home Manager<
 
 If fonts for certain languages are missing in Xorg applications (e.g. Japanese fonts don't appear in Discord) even though they're in the system, you can set them as default fonts in your configuration file.
 
-\<syntaxhighlight lang="nix\> fonts = {
-
-` packages = with pkgs; [`  
-`   noto-fonts`  
-`   noto-fonts-cjk`  
-`   noto-fonts-emoji`  
-`   font-awesome`  
-`   source-han-sans`  
-`   source-han-sans-japanese`  
-`   source-han-serif-japanese`  
-` ];`  
-` fontconfig.defaultFonts = {`  
-`   serif = [ "Noto Serif" "Source Han Serif" ];`  
-`   sansSerif = [ "Noto Sans" "Source Han Sans" ];`  
-` };`
-
+``` nix
+fonts = {
+  packages = with pkgs; [
+    noto-fonts
+    noto-fonts-cjk
+    noto-fonts-emoji
+    font-awesome
+    source-han-sans
+    source-han-sans-japanese
+    source-han-serif-japanese
+  ];
+  fontconfig.defaultFonts = {
+    serif = [ "Noto Serif" "Source Han Serif" ];
+    sansSerif = [ "Noto Sans" "Source Han Sans" ];
+  };
 };
-
-</syntaxhighlight>
+```
 
 ### Swaylock cannot be unlocked with the correct password
 
 Add the following to your NixOS configuration.
 
-\<syntaxhighlight lang="nix\> security.pam.services.swaylock = {};
-
-</syntaxhighlight>
+``` nix
+security.pam.services.swaylock = {};
+```
 
 The `programs.sway.enable` option does this automatically.
 
@@ -306,25 +302,29 @@ File managers that support [GVfs](https://wiki.gnome.org/Projects/gvfs), such as
 
 Add `wl-gammarelay-rs` to `programs.sway.extraPackages`, then add the following to sway config:
 
-    # start daemon
-    exec wl-gammarelay-rs
+``` text
+# start daemon
+exec wl-gammarelay-rs
 
-    # bind shortcut to reset brightness
-    bindsym $mod+Control+0 exec busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d 1
+# bind shortcut to reset brightness
+bindsym $mod+Control+0 exec busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d 1
 
-    # bind shortcut to dim screen for a particular output
-    bindsym $mod+Control+Underscore exec busctl --user set-property rs.wl-gammarelay /outputs/DP_1 rs.wl.gammarelay Brightness d 0.5
+# bind shortcut to dim screen for a particular output
+bindsym $mod+Control+Underscore exec busctl --user set-property rs.wl-gammarelay /outputs/DP_1 rs.wl.gammarelay Brightness d 0.5
+```
 
 ### Inhibit swayidle/suspend when fullscreen
 
 Add to sway config:
 
-    # When you use `for_window` the command you give is not executed
-    # immediately. It is stored in a list and the command is executed
-    # every time a window opens or changes (eg. title) in a way that
-    # matches the criteria.
+``` text
+# When you use `for_window` the command you give is not executed
+# immediately. It is stored in a list and the command is executed
+# every time a window opens or changes (eg. title) in a way that
+# matches the criteria.
 
-    # inhibit idle for fullscreen apps
-    for_window [app_id="^.*"] inhibit_idle fullscreen
+# inhibit idle for fullscreen apps
+for_window [app_id="^.*"] inhibit_idle fullscreen
+```
 
 <a href="Category:Window_managers" class="wikilink" title="Category:Window managers">Category:Window managers</a> <a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a>

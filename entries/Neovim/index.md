@@ -107,7 +107,7 @@ In your `~/.local/state/nvim/lsp.log`, you have the following error: </translate
 
 </translate>
 
-<a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a> <a href="Category:CLI_Applications" class="wikilink" title="Category:CLI Applications">Category:CLI Applications</a> <a href="Category:Text_Editor" class="wikilink" title="Category:Text Editor">Category:Text Editor</a>
+<a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a> <a href="Category:TUI_Applications" class="wikilink" title="Category:TUI Applications">Category:TUI Applications</a> <a href="Category:Text_Editor" class="wikilink" title="Category:Text Editor">Category:Text Editor</a>
 
 [^1]: Neovim Team, "Home - Neovim", Neovim Official Website, Last updated March 2025, Accessed June 2025. <tvar name=1><https://neovim.io/></tvar>
 

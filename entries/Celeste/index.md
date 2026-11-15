@@ -6,7 +6,7 @@
 
 ## Base game installation
 
-Celeste is not free (as in free beer) for downloading. If you own a copy only on Steam, install <a href="Steam" class="wikilink" title="Steam">Steam</a>, and then install and launch Celeste in Steam. If you own a copy on itch.io, you can either extract it and run it using , or use the package.
+Celeste is not free (as in free beer) for downloading. If you own a copy only on Steam, install <a href="Steam" class="wikilink" title="Steam">Steam</a>, and then install and launch Celeste in Steam. If you own a copy on itch.io, you can either extract it and run it using
 
 For using the `celestegame` package follow one of the 3 methodes:
 

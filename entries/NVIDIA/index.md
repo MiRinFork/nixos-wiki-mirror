@@ -151,15 +151,38 @@ services:
 
 ### Running Specific NVIDIA Driver Versions
 
-To run a specific version of the NVIDIA driver in NixOS, you can customize your configuration by specifying the desired version along with the corresponding SHA256 hashes. Below is an example configuration for using NVIDIA driver version `555.58.02`:
+To pin a specific NVIDIA driver version, for example because the packaged driver fails to build against the newest kernel , build it yourself with `mkDriver`:
 
-In this configuration:
+To get the hashes for another version, run this script with the version as its argument (e.g. `./nvidia-hashes.sh 595.112.07`) and paste the output into your configuration:
 
-- Replace `version` with the desired driver version.
-- Update the SHA256 hashes to match the new version you want to use.
-- After updating the configuration, run `sudo nixos-rebuild switch` to apply the changes and load the specified NVIDIA driver version.
+``` bash
+#!/usr/bin/env bash
+set -euo pipefail
+v=${1:?usage: $0 <driver-version>}
 
-This allows you to pin the specific driver version being used in your NixOS installation. You might want to do this if you are running the newest kernel, as the packaged drivers may fail to build otherwise[^2].
+prefetch() {
+  nix --extra-experimental-features nix-command store prefetch-file --json "$@" \
+    | sed -n 's/.*"hash":"\([^"]*\)".*/"\1"/p' | grep . || echo "lib.fakeHash"
+}
+
+nv=https://download.nvidia.com/XFree86
+gh=https://github.com/NVIDIA
+
+cat <<EOF
+hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+  version = "$v";
+  sha256_64bit = $(prefetch "$nv/Linux-x86_64/$v/NVIDIA-Linux-x86_64-$v.run");
+  sha256_aarch64 = $(prefetch "$nv/Linux-aarch64/$v/NVIDIA-Linux-aarch64-$v.run");
+  openSha256 = $(prefetch --unpack "$gh/open-gpu-kernel-modules/archive/$v.tar.gz");
+  settingsSha256 = $(prefetch --unpack "$gh/nvidia-settings/archive/$v.tar.gz");
+  persistencedSha256 = $(prefetch --unpack "$gh/nvidia-persistenced/archive/$v.tar.gz");
+};
+EOF
+```
+
+Any file that doesn't exist for that version, such as a missing aarch64 build, gets `lib.fakeHash` instead of a hash.
+
+The script only works for regular releases. Vulkan beta and data center drivers come from different URLs and need a different set of hashes; for those, copy the approach used in [nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/nvidia-x11/default.nix).
 
 ## Troubleshooting
 
@@ -186,7 +209,7 @@ First, try to switch to PRIME sync mode, as described above. If that doesn't wor
 
 If you have a modern NVIDIA GPU (Turing [1](https://en.wikipedia.org/wiki/Turing_(microarchitecture)#Products_using_Turing) or later), you may also want to investigate the `hardware.nvidia.powerManagement.finegrained` option: [2](https://download.nvidia.com/XFree86/Linux-x86_64/460.73.01/README/dynamicpowermanagement.html)
 
-[A potential fix](https://discourse.nixos.org/t/suspend-resume-cycling-on-system-resume/32322/12) that Interrupts the gnome-shell in time so it’s not trying to access the graphics hardware. [^3] The entire purpose is to manually "pause" the GNOME Shell process just before the system sleeps and "un-pause" it just after the system wakes up.
+[A potential fix](https://discourse.nixos.org/t/suspend-resume-cycling-on-system-resume/32322/12) that Interrupts the gnome-shell in time so it’s not trying to access the graphics hardware. [^2] The entire purpose is to manually "pause" the GNOME Shell process just before the system sleeps and "un-pause" it just after the system wakes up.
 
 <hr>
 
@@ -249,6 +272,4 @@ Note that disabling both NVIDIA kernel modules and Nouveau effectively disables 
 
 [^1]: <https://www.phoronix.com/forums/forum/linux-graphics-x-org-drivers/open-source-nvidia-linux-nouveau/998310-nouveau-persevered-in-2017-for-open-source-nvidia-but-2018-could-be-much-better#post998316>
 
-[^2]: <https://github.com/NixOS/nixpkgs/issues/429624#issuecomment-3189861599>
-
-[^3]: <https://discourse.nixos.org/t/suspend-resume-cycling-on-system-resume/32322/12>
+[^2]: <https://discourse.nixos.org/t/suspend-resume-cycling-on-system-resume/32322/12>

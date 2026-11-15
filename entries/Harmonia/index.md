@@ -18,8 +18,8 @@ nix-store --generate-binary-cache-key cache.example.org-1 \
 Add following snippet to your system configuration and apply it.
 
 ``` nix
-services.harmonia = {
-  cache.enable = true;
+services.harmonia.cache = {
+  enable = true;
   signKeyPaths = [ "/var/lib/harmonia/cache-priv-key.pem" ];
 };
 ```

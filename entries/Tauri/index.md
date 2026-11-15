@@ -11,9 +11,7 @@ References
 
 ``` nix
 # Run with `nix-shell shell.nix`
-let
-  pkgs = import <nixpkgs> { };
-in
+{ pkgs ? import <nixpkgs> { } }:
 pkgs.mkShell {
   nativeBuildInputs = with pkgs; [
     pkg-config
@@ -36,9 +34,9 @@ pkgs.mkShell {
 }
 ```
 
-## Building a Tauri app on nixpkgs?
+## Building a Tauri app with `cargo-tauri.hook`
 
-A distribution mechanism has been implemented for Tauri applications within Nixpkgs. Refer to the Nixpkgs documentation for implementation details. [here](https://nixos.org/manual/nixpkgs/unstable/#tauri-hook)
+A distribution mechanism has been implemented for Tauri applications within Nixpkgs. Refer to the [`cargo-tauri.hook` Nixpkgs Documentation](https://nixos.org/manual/nixpkgs/unstable/#tauri-hook) for implementation details.
 
 ## Building a Tauri app with crane
 

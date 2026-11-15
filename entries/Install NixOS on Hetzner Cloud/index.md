@@ -20,35 +20,35 @@ At time of writing, Hetnzer's x86_64 servers use legacy boot.
 
 First, create a new MBR partition table.
 
-` parted /dev/sda --script mklabel msdos`
+`parted /dev/sda --script mklabel msdos`
 
 Then create a 512MB boot partition with ext4
 
-` parted /dev/sda --script mkpart primary ext4 1MiB 513MiB`  
-` parted /dev/sda --script set 1 boot on`  
-` mkfs.ext4 -L boot /dev/sda1`
+`parted /dev/sda --script mkpart primary ext4 1MiB 513MiB`  
+`parted /dev/sda --script set 1 boot on`  
+`mkfs.ext4 -L boot /dev/sda1`
 
 Create a swap partition. This example uses 8GB, you may want to research the correct amount for your server size. Note the end of the swap partition in this command is 8577MiB, this is the value used in the next command.
 
-` parted /dev/sda --script mkpart primary linux-swap 513MiB 8577MiB`  
-` mkswap -L swap /dev/sda2`  
-` swapon /dev/sda2`
+`parted /dev/sda --script mkpart primary linux-swap 513MiB 8577MiB`  
+`mkswap -L swap /dev/sda2`  
+`swapon /dev/sda2`
 
 Create a root partition using the rest of the disk with ext4.
 
-` parted /dev/sda --script mkpart primary ext4 8577MiB 100%`  
-` mkfs.ext4 -L nixos /dev/sda3`
+`parted /dev/sda --script mkpart primary ext4 8577MiB 100%`  
+`mkfs.ext4 -L nixos /dev/sda3`
 
 If you don't mount the partitions you've just created, the NixOS installer will produce an error in the form \`Failed to get blkid info (returned 512) for on tmpfs at <path>/<prefix>-install-grub.pl\`.
 
-` # Mount the partitions to /mnt and /mnt/boot.`  
-` mount /dev/disk/by-label/nixos /mnt`  
-` mkdir /mnt/boot`  
-` mount /dev/disk/by-label/boot /mnt/boot`
+`# Mount the partitions to /mnt and /mnt/boot.`  
+`mount /dev/disk/by-label/nixos /mnt`  
+`mkdir /mnt/boot`  
+`mount /dev/disk/by-label/boot /mnt/boot`
 
 Finally, install. Install from a remote flake:
 
-` sudo nixos-install --flake github:`<username>`/`<repo>`#`<id>
+`sudo nixos-install --flake github:`<username>`/`<repo>`#`<id>
 
 Once installed, unmount the ISO and reboot.
 
@@ -87,12 +87,12 @@ Also note the user \`username\` which is configured to be part of the \`wheel\` 
 `   nix.settings = {`  
 `     experimental-features = ["nix-command" "flakes"];`  
 `   };`  
-`   `  
+  
 `   environment.systemPackages = [`  
 `     pkgs.vim`  
 `     pkgs.git`  
 `   ];`  
-`   `  
+  
 `   fileSystems."/" = {`  
 `     device = "/dev/disk/by-label/nixos";`  
 `     fsType = "ext4";`  
@@ -106,7 +106,7 @@ Also note the user \`username\` which is configured to be part of the \`wheel\` 
 `       device = "/dev/disk/by-label/swap";`  
 `     }`  
 `   ];`  
-`   `  
+  
 `   time.timeZone = "Europe/London";`  
 `   i18n.defaultLocale = "en_US.UTF-8";`  
 `   console.keyMap = "us";`  
@@ -114,7 +114,7 @@ Also note the user \`username\` which is configured to be part of the \`wheel\` 
 `   boot.loader.grub.enable = true;`  
 `   boot.loader.grub.device = "/dev/sda";`  
 `   boot.initrd.availableKernelModules = [ "ahci" "xhci_pci" "virtio_pci" "virtio_scsi" "sd_mod" "sr_mod" "ext4" ];`  
-`   `  
+  
 `   users.users = {`  
 `     root.hashedPassword = "!"; # Disable root login`  
 `     username = {`  
@@ -125,9 +125,9 @@ Also note the user \`username\` which is configured to be part of the \`wheel\` 
 `       ];`  
 `     };`  
 `   };`  
-`   `  
+  
 `   security.sudo.wheelNeedsPassword = false;`  
-`   `  
+  
 `   services.openssh = {`  
 `     enable = true;`  
 `     settings = {`  
@@ -136,9 +136,9 @@ Also note the user \`username\` which is configured to be part of the \`wheel\` 
 `       KbdInteractiveAuthentication = false;`  
 `     };`  
 `   };`  
-`   `  
+  
 `   networking.firewall.allowedTCPPorts = [ 22 ];`  
-`   `  
+  
 `   system.stateVersion = "24.11";`  
 ` }`
 

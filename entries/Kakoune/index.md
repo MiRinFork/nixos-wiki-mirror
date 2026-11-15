@@ -84,4 +84,4 @@ in
 
 Other fetchers can be used for source code hosted with different hosting services, as described in the Nixpkgs manual [3](https://nixos.org/manual/nixpkgs/stable/#chap-pkgs-fetchers) (see the Nixpkgs repository for examples [4](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/applications/editors/kakoune/plugins/overrides.nix)). You can use the command-line tool `nix-prefetch-git $url` to get the SHA-256 of source distributions.
 
-<a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a> <a href="Category:CLI_Applications" class="wikilink" title="Category:CLI Applications">Category:CLI Applications</a> <a href="Category:Text_Editor" class="wikilink" title="Category:Text Editor">Category:Text Editor</a>
+<a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a> <a href="Category:TUI_Applications" class="wikilink" title="Category:TUI Applications">Category:TUI Applications</a> <a href="Category:Text_Editor" class="wikilink" title="Category:Text Editor">Category:Text Editor</a>

@@ -68,6 +68,7 @@ If your Matrix client supports spaces, see [NixOS Community Space](https://matri
 | [\#audio:nixos.org](https://matrix.to/#/#audio:nixos.org) | NixOS Audio |
 | [\#framework:nixos.org](https://matrix.to/#/#framework:nixos.org) | NixOS + Framework |
 | [\#gaming:nixos.org](https://matrix.to/#/#gaming:nixos.org) | NixOS Gaming |
+| [\#nim:nixos.org](https://matrix.to/#/#nim:nixos.org) | Nix Nim |
 
 ### Written language
 

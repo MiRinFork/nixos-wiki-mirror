@@ -92,6 +92,10 @@ Steam will periodically replace this modification with its own binary when steam
 
 To set SteamVR as the default OpenXR runtime, you have to add the following snippet to your Home Manager config:
 
+### *Letting SteamVR raise process priority with rtkit*
+
+SteamVR compositor and wireless link expose real-time thread priority with rtkit. You can enable it in your system config:
+
 ## WayVR
 
 [WayVR](https://github.com/wayvr-org/wayvr) is a lightweight OpenXR/OpenVR overlay for Wayland and X11 desktops. It works with SteamVR as well as Monado/WiVRn natively. It was formerly named wlx-overlay-s.

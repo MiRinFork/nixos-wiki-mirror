@@ -6,20 +6,19 @@
 
 ## Install
 
-``` nix>
-  services.opensearch.enable = true;
+\<syntaxhighlight lang="nix\>
+
+` services.opensearch.enable = true;`
+
 </syntaxhighlight>
 
-== Configuration ==
+## Configuration
 
 By default OpenSearch is configured to run as a single-node. You can modify any OpenSearch configuration using services.opensearch.settings. Example:
 
-<syntaxhighlight lang=
+``` nix
+  services.opensearch.enable = true;
+  services.opensearch.settings = {
+    "cluster.name" = "my-cluster";
+  };
 ```
-
-` services.opensearch.enable = true;`  
-` services.opensearch.settings = {`  
-`   "cluster.name" = "my-cluster";`  
-` };`
-
-</syntaxhighlight>

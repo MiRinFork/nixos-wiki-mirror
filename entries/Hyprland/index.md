@@ -133,7 +133,7 @@ Since version 0.55 Hyprlang has been deprecated for and since version 0.56 repla
 `       ];`  
 `     };`  
 `   };`  
-` }; ||name=/etc/nixos/home.nix|lang=nix}}`
+` }; |name=/etc/nixos/home.nix|lang=nix}}`
 
 {{!}} rofi -show drun"
 

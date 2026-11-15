@@ -86,9 +86,11 @@ To generate a private key, and derive the public key from it, you need the `wg` 
 
 After installation, use the following commands to generate keys:
 
-    $ umask 077
-    $ wg genkey > privatekey
-    $ wg pubkey < privatekey > publickey
+``` console
+$ umask 077
+$ wg genkey > privatekey
+$ wg pubkey < privatekey > publickey
+```
 
 You need to generate a new key for each peer.
 
@@ -98,13 +100,15 @@ You can use ryantm/agenix to declaratively store and manage the WireGuard key.
 
 For systemd.network:
 
-      age.secrets.wg-key-vps = {
-        file = "${inputs.self.outPath}/secrets/wg-key-vps.age";
-        # for permission, see man systemd.netdev
-        mode = "640";
-        owner = "systemd-network";
-        group = "systemd-network";
-      };
+``` nix
+  age.secrets.wg-key-vps = {
+    file = "${inputs.self.outPath}/secrets/wg-key-vps.age";
+    # for permission, see man systemd.netdev
+    mode = "640";
+    owner = "systemd-network";
+    group = "systemd-network";
+  };
+```
 
 # systemd.network
 

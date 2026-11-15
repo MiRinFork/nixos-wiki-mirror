@@ -31,7 +31,7 @@ On NixOS, there are currently two main ways to enable Secure Boot, <a href="Lanz
 For Secure Boot to be most effective, there are certain conditions which should also be met. The most important are:
 
 1.  The UEFI firmware is protected by a strong password to prevent an untrusted drive from being booted or Secure Boot being disabled.
-2.  Full disk encryption is enabled so that your drive cannot simply be read by putting it another another machine.
+2.  Full disk encryption is enabled so that your drive cannot simply be read by putting it in another machine.
 3.  Ideally, default OEM/third party keys are not in use as these have been shown to weaken the security of Secure Boot significantly.[^1] However, this may brick some devices which use Microsoft-signed OpROMS for certain hardware during the boot process, particularly some laptops, so you must be certain before removing them. It may be impossible to fix if, for example, the GPU relies on these OpROMS.
 
 ## See Also

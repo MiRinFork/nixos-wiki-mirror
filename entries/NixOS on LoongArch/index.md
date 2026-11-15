@@ -27,7 +27,7 @@ nix.settings = {
     "https://mirrors.nju.edu.cn/nix4loong/store"
   ];
   trusted-public-keys = [
-    "cache.nix4loong.cn-1:zmkwLihdSUyy6OFSVgvK3br0EaUEczLiJgDfvOmm3pA="
+    "cache.nix4loong.cn-2:ezZrinY0iBgG5wY+KJOATVPjtNQnQI3skCWrur4rnPk="
   ];
 };
 ```

@@ -34,14 +34,18 @@ services.usbmuxd = {
 
 Mounting the device via iFuse is possible with the following commands
 
-    $ mkdir /tmp/iphone
-    $ ifuse /tmp/iphone
+``` console
+$ mkdir /tmp/iphone
+$ ifuse /tmp/iphone
+```
 
 ### Tethering
 
 Tethering on iOS is possible via Wifi hotspot, Bluetooth or USB. In order to enable USB tethering, first enable tethering in the iOS networking settings. After that run following command
 
-    $ idevicepair pair
+``` console
+$ idevicepair pair
+```
 
 Confirm pairing by accepting the connection on your iOS device. After that an ethernet device will appear in your network device list.
 

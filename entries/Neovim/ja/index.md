@@ -148,6 +148,7 @@ If you prefer not to configure your system manually, NixOS offers several predef
 - [LazyVim](https://www.lazyvim.org/)[^4]
 - [AstroNvim](https://astronvim.com/)[^5]
 - [NVChad](https://nvchad.com/)[^6]
+- [Nixvim](https://nix-community.github.io/nixvim/)[^7]
 
 </div>
 
@@ -177,7 +178,7 @@ You can create a custom neovim FHS wrapper
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
 
-This FHS wrapper example is based on a contribution to nixpkgs[^7]. For an extended configuration that includes setting up `mason.nvim` with a similar FHS environment, see this [NixOS/nixpkgs issue comment](https://github.com/NixOS/nixpkgs/issues/281219#issuecomment-2284713258).
+This FHS wrapper example is based on a contribution to nixpkgs[^8]. For an extended configuration that includes setting up `mason.nvim` with a similar FHS environment, see this [NixOS/nixpkgs issue comment](https://github.com/NixOS/nixpkgs/issues/281219#issuecomment-2284713258).
 
 </div>
 
@@ -201,7 +202,7 @@ In your `~/.local/state/nvim/lsp.log`, you have the following error:
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
 
-A solution for this issue can be found on Stack Overflow[^8].
+A solution for this issue can be found on Stack Overflow[^9].
 
 </div>
 
@@ -224,7 +225,7 @@ A solution for this issue can be found on Stack Overflow[^8].
 
 ## 参照
 
-<a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a> <a href="Category:CLI_Applications" class="wikilink" title="Category:CLI Applications">Category:CLI Applications</a> <a href="Category:Text_Editor" class="wikilink" title="Category:Text Editor">Category:Text Editor</a>
+<a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a> <a href="Category:TUI_Applications" class="wikilink" title="Category:TUI Applications">Category:TUI Applications</a> <a href="Category:Text_Editor" class="wikilink" title="Category:Text Editor">Category:Text Editor</a>
 
 [^1]: Neovim Team, "Home - Neovim", Neovim Official Website, Last updated March 2025, Accessed June 2025. <https://neovim.io/>
 
@@ -238,6 +239,8 @@ A solution for this issue can be found on Stack Overflow[^8].
 
 [^6]: Siduck, "NvChad", NvChad Official Website, © 2025, Accessed June 2025. <https://nvchad.com/>
 
-[^7]: NixOS, "Feature: Custom Neovim FHS Wrapper" (Pull Request \#334032), GitHub, 2025, Accessed June 2025. <https://github.com/NixOS/nixpkgs/pull/334032>
+[^7]: Nixvim [documentation](https://nix-community.github.io/nixvim/)
 
-[^8]: Stack Overflow Contributor, "Answer to 'Could not start dynamically linked executable... on NixOS'", Stack Overflow, 2025, Accessed June 2025. <https://stackoverflow.com/a/78215911/27134695>
+[^8]: NixOS, "Feature: Custom Neovim FHS Wrapper" (Pull Request \#334032), GitHub, 2025, Accessed June 2025. <https://github.com/NixOS/nixpkgs/pull/334032>
+
+[^9]: Stack Overflow Contributor, "Answer to 'Could not start dynamically linked executable... on NixOS'", Stack Overflow, 2025, Accessed June 2025. <https://stackoverflow.com/a/78215911/27134695>

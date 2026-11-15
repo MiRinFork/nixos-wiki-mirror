@@ -16,9 +16,7 @@ In your configuration file add:
 
 ### Networking
 
-To use the default libvirt network, you will need to install the `dnsmasq` package. This is required for DNS and DCHP functionality within the network:
-
-The default network starts off inactive, you must enable it before it is accessible. This can be done by running the following command:
+The <a href="libvirt" class="wikilink" title="libvirt">libvirt</a> package [wraps `libvirtd` with `dnsmasq`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/li/libvirt/package.nix#L84-L87), which provides for DNS and DCHP functionality within the network. The default network starts off inactive, and must be enabled before it is accessible. This can be done by running the following command:
 
 ``` console
 # virsh net-start default
@@ -36,7 +34,7 @@ By default, this will enable a virtual network bridge under the name `virbr0`. Y
 
 The default video may not allow different resolutions and is limited. It is recommended to use Virtio instead.
 
-For information on how to use Virtio with your VM's, [you can read up on Virtio on the libvirt wiki](https://wiki.libvirt.org/Virtio.html).
+For information on how to use Virtio with your VMs, [you can read up on Virtio on the libvirt wiki](https://wiki.libvirt.org/Virtio.html).
 
 ### Shared folders
 

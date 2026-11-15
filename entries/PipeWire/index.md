@@ -361,6 +361,44 @@ It's possible to declare your desired volume through by setting [wireplumber.set
   };
 ```
 
+### Rename audio devices
+
+You can rename your Pipewire audio devices to more friendly names. First, list the devices with `wpctl list audio devices`, then apply the following Wireplumber module configuration. Notice the `~` at the start of the first `node.name` match rule, denoting a regular expression. More information in the [Wireplumber documentation](https://pipewire.pages.freedesktop.org/wireplumber/daemon/configuration/alsa.html).
+
+``` nixos
+services.pipewire.wireplumber = {
+  enable = true;
+  extraConfig = {
+    "50-rename-nodes" = {
+      "monitor.alsa.rules" = [
+        {
+          matches = [
+            {
+              "node.name" = "~alsa_(in|out)put.usb-Example.*";
+            }
+          ];
+          actions.update-props = {
+            "node.nick" = "Headset";
+            "node.description" = "USB Headset";
+          };
+        }
+        {
+          matches = [
+            {
+              "node.name" = "alsa_output.pci-0000_09_00.1.hdmi-stereo";
+            }
+          ];
+          actions.update-props = {
+            "node.nick" = "HDMI";
+            "node.description" = "HDMI";
+          };
+        }
+      ];
+    };
+  };
+};
+```
+
 ## Troubleshooting
 
 ### pactl not found

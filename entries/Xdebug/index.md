@@ -8,22 +8,20 @@
 
 Configure your local apache/php to have the xdebug extension installed and enabled:
 
-\<syntaxhighlight lang="nix\>
-
-1.  in /etc/nixos/configuration.nix (not inside systemPackages)
-
+``` nix
 services.httpd.phpPackage = pkgs.php.buildEnv {
-
-`   extensions = ({ enabled, all }: enabled ++ (with all; [`  
-`       xdebug`  
-`   ]));`  
-`   extraConfig = ''`  
-`       xdebug.mode=debug`  
-`   '';`
-
+  extensions = (
+    { enabled, all }:
+    enabled
+    ++ (with all; [
+      xdebug
+    ])
+  );
+  extraConfig = ''
+    xdebug.mode=debug
+  '';
 };
-
-</syntaxhighlight>
+```
 
 ## Usage
 

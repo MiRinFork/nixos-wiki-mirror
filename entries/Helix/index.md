@@ -87,4 +87,4 @@ Adapt `nixosConfiguration` variable, file path to your flake.nix in `flakeRef` a
 
 There is an open and actively worked on [PR](https://github.com/helix-editor/helix/pull/8675) to add [plugins](https://helix-plugins.com/), which can be tested by using the `steelix` package [from nixpkgs-unstable](https://search.nixos.org/packages?channel=unstable&query=steelix).
 
-<a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a> <a href="Category:CLI_Applications" class="wikilink" title="Category:CLI Applications">Category:CLI Applications</a> <a href="Category:Text_Editor" class="wikilink" title="Category:Text Editor">Category:Text Editor</a>
+<a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a> <a href="Category:TUI_Applications" class="wikilink" title="Category:TUI Applications">Category:TUI Applications</a> <a href="Category:Text_Editor" class="wikilink" title="Category:Text Editor">Category:Text Editor</a>

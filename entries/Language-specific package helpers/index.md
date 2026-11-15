@@ -43,6 +43,7 @@
 ### OCaml
 
 - [opam2nix](https://github.com/timbertson/opam2nix)
+- [opam-nix](https://github.com/tweag/opam-nix)
 
 ### Perl
 

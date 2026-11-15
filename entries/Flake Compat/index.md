@@ -2,7 +2,7 @@
 
 <!-- Source page: Flake Compat -->
 
-[Flake Compat](https://github.com/edolstra/flake-compat) is a compatibility layer for Nix <a href="Flakes" class="wikilink" title="Flakes">Flakes</a> that lets projects written in the old style Nix (`default.nix` and `shell.nix`) use inputs and outputs from flake style Nix setups.
+[Flake Compat](https://github.com/edolstra/flake-compat) is a compatibility layer for Nix <a href="Flakes" class="wikilink" title="Flakes">Flakes</a> that lets projects written with Flakes export `default.nix` and `shell.nix` stable Nix consumption.
 
 The flake-compat library downloads the inputs of the flake, pass them to the flake’s `outputs` function and return an attribute set containing `defaultNix` and `shellNix` attributes. The attributes will contain the output attribute set with an extra `default` attribute pointing to current platform’s `defaultPackage` (resp. `devShell` for `shellNix`).
 

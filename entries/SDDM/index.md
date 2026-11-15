@@ -2,7 +2,7 @@
 
 <!-- Source page: SDDM -->
 
-[Simple Desktop Display Manager (SDDM)](https://github.com/sddm/sddm) is a modern display manager for X11 and Wayland sessions.
+[Simple Desktop Display Manager (SDDM)](https://github.com/sddm/sddm) is a modern display manager for Wayland and X11 sessions. It is actively maintained and supports generic Wayland and X11 sessions. While SDDM can be used for KDE Plasma, it has also been forked to have greater KDE integration in <a href="Plasma_Login_Manager" class="wikilink" title="Plasma Login Manager">Plasma Login Manager</a>.
 
 ## Installation
 

@@ -134,11 +134,11 @@ Insert the SD card into your board and boot into it. In case where you have corr
 2.  load u-boot-rockchip-spi.bin file from mmc (SD card) on bus 1, partition 2 to the memory just after U-Boot.
 3.  write to the SPI flash the contents of the file which are loaded into the memory.
 
-<!-- -->
-
-    => sf probe
-    => load mmc 1:2 $kernel_addr_r u-boot-rockchip-spi.bin
-    => sf update $fileaddr 0 $filesize
+``` text
+=> sf probe
+=> load mmc 1:2 $kernel_addr_r u-boot-rockchip-spi.bin
+=> sf update $fileaddr 0 $filesize
+```
 
 ## System configuration
 

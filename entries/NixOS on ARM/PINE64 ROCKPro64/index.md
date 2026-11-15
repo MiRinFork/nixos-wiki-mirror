@@ -109,12 +109,14 @@ The serial console runs at 1500000 baud in the bootloader.
 
 To connect check your `dmesg` for an identifier of the serial console:
 
-    [78635.965459] usb 2-1: new full-speed USB device number 8 using xhci_hcd
-    [78636.119008] usb 2-1: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice= 2.63
-    [78636.119017] usb 2-1: New USB device strings: Mfr=0, Product=2, SerialNumber=0
-    [78636.119022] usb 2-1: Product: USB2.0-Serial
-    [78636.127103] ch341 2-1:1.0: ch341-uart converter detected
-    [78636.142043] usb 2-1: ch341-uart converter now attached to ttyUSB0
+``` text
+[78635.965459] usb 2-1: new full-speed USB device number 8 using xhci_hcd
+[78636.119008] usb 2-1: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice= 2.63
+[78636.119017] usb 2-1: New USB device strings: Mfr=0, Product=2, SerialNumber=0
+[78636.119022] usb 2-1: Product: USB2.0-Serial
+[78636.127103] ch341 2-1:1.0: ch341-uart converter detected
+[78636.142043] usb 2-1: ch341-uart converter now attached to ttyUSB0
+```
 
 In our example that coresponds to the `ttyUSB0` which makes a new device available at `/dev/ttyUSB0` to which you can connect using for (example) `picocom`:
 

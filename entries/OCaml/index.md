@@ -7,7 +7,7 @@
 <figcaption>OCaml logo</figcaption>
 </figure>
 
-According to the official \[ocaml.org Ocaml website\]:
+According to the official [Ocaml website:](https://ocaml.org)
 
 > `[Ocaml is]... an industrial-strength functional programming language with an emphasis on expressiveness and safety        `
 

@@ -56,8 +56,10 @@ Build the nvflash tool and follow the instructions for installing U-boot startin
 
 When U-boot is installed, proceed with the sd-image-armv7l-linux.img image from <https://www.cs.helsinki.fi/u/tmtynkky/nixos-arm/installer/> and follow the general NixOS installation instructions. If the first installation attempt fails, you will need to use the U-boot command line to select an alternative installation medium, using something like (please correct):
 
-    setenv boot_targets=usb0
-    run distro_boot
+``` text
+setenv boot_targets=usb0
+run distro_boot
+```
 
 ## Resources
 

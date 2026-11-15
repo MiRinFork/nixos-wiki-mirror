@@ -8,7 +8,7 @@ This page describes the method for <strong>remotely</strong> unlocking LUKS / ZF
 
 ### Add kernel modules for the network card
 
-The network card may not work in initrd without its kernel being manually loaded by . Find out the kernel module required by checking "Kernel modules" section in the output of `lspci -v | grep -iA8 'network\|ethernet'` (`lspci` is available in ), and add it to (not to confuse with , which is for stage 2).
+The network card may not work in initrd without its kernel being manually loaded by . Find out the kernel module required by checking "Kernel modules" and "Kernel driver in use" sections in the output of `lspci -v | grep -iA8 'network\|ethernet'` (`lspci` is available in ), and add it to (not to confuse with , which is for stage 2).
 
 ### Generate host key
 
@@ -50,8 +50,9 @@ Enable debug shell. Although it is not required, enabling the debug shell allows
 The network and SSH status can be checked from within the debug shell:
 
 ``` console
-# networkctl status: show systemd-networkd status
-# journalctl -u sshd
+# networkctl status  # show systemd-networkd status
+# journalctl -b -u systemd-networkd   # especially if networkctl status gives error
+# journalctl -b -u sshd
 # cat /etc/ssh/sshd_config
 ```
 
