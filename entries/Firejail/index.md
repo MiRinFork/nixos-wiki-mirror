@@ -14,7 +14,7 @@ programs.firejail.enable = true;
 
 ## Usage
 
-To start an application in a sandboxed enviroment use Firejail like this
+To start an application in a sandboxed environment use Firejail like this
 
 ``` console
 $ firejail bash

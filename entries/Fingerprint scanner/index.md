@@ -6,6 +6,15 @@ Fingerprint scanners (on laptop computers) can be used to unlock devices instead
 
 ## Install
 
+### Drivers outside nixpkgs
+
+Some sensors have no driver in libfprint or nixpkgs. Community flakes package third-party drivers for them as NixOS modules:
+
+- **Synaptics 06cb:009a** (e.g. ThinkPad T480, T480s): [nixos-06cb-009a-fingerprint-sensor](https://github.com/ahbnr/nixos-06cb-009a-fingerprint-sensor), using [python-validity](https://github.com/uunicorn/python-validity) or a libfprint-tod-vfs0090 fork
+- **Synaptics Tudor 06cb:00be** (e.g. ThinkPad L13/L14/L15 Gen 1, IdeaPad 5, Yoga 7): [nixos-06cb-00be-fingerprint-sensor](https://github.com/lew/nixos-06cb-00be-fingerprint-sensor), packaging the reverse-engineered [synaTudor](https://github.com/Popax21/synaTudor) driver
+
+Both are experimental; read the project's README before enabling. Find your sensor's ID with `lsusb`.
+
 ## Enroll fingerprint
 
 Fingerprint enrollment can be done via the <a href="Command_Shell" class="wikilink" title="CLI">CLI</a> or the UI in the Desktop Environment if available.

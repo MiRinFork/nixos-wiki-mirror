@@ -2,55 +2,31 @@
 
 <!-- Source page: NixOS as a desktop/pl -->
 
-<languages/>
-
-<div class="mw-translate-fuzzy">
-
-NixOS może być używany do wielu rzeczy, Jeżeli chcesz używać go jako głowny system do codziennego użytku (bezpośrednio na komputerze lub jako wirtualną maszyne), ta strona jest dla ciebie, Nawet jeżeli twoje ambicje to używanie NixOS w chmurze lub specjalnie skonfigurowanych serwerach, możesz chcieć sie zapoznać z lekcjami które są tutaj aby bardziej sie zapoznać z ekosystemem Nix
-
-</div>
+<languages/> <a href="NixOS" class="wikilink" title="NixOS">NixOS</a> to wszechstronny system operacyjny, który sprawdza się w wielu różnych zastosowaniach. Niniejsza strona jest przeznaczona dla użytkowników, którzy chcą korzystać z NixOS jako swojego głównego środowiska pracy – zarówno na fizycznym sprzęcie, jak i w ramach maszyny wirtualnej. Ponadto osoby planujące wdrożenie systemu NixOS w środowiskach <a href="NixOS_friendly_hosters" class="wikilink" title="chmurowych">chmurowych</a> lub na specjalistycznej infrastrukturze serwerowej mogą potraktować przedstawione tu koncepcje i praktyki jako punkt wyjścia; stanowią one użyteczny fundament do pracy w ramach szerszego <a href="Nix_ecosystem" class="wikilink" title="ekosystemu Nix">ekosystemu Nix</a>.
 
 <span id="Installation"></span>
 
 ## Instalacja
 
-<div class="mw-translate-fuzzy">
-
-Jeśli wolisz czytać, zobacz <a href="NixOS_Installation_Guide" class="wikilink" title="NixOS Installation Guide">NixOS Installation Guide</a>, aby rozpocząć. Dobrze prezentowana opcja wideo znajduje się w sekcji przewodnika wideo bezpośrednio poniżej. Należy pamiętać, że w przypadku instalacji stacjonarnej prawdopodobnie będziesz chciał upewnić się, że zaczniesz od co najmniej 30 GiB dostępnej przestrzeni dysku, aby umożliwić środowiska graficzne (np. GNOME, KDE lub XFCE), przeglądarki (np. Firefox), oraz inne aplikacje graficzne (np. VSCode), które byłyby typowe dla codziennego użycia. 15 GiB może wystarczyć na bardzo lekki system.
-
-</div>
+Aby rozpocząć, zapoznaj się z <a href="NixOS_Installation_Guide" class="wikilink" title="NixOS Installation Guide">NixOS Installation Guide</a>. Pamiętaj, że w przypadku instalacji systemu z interfejsem graficznym warto zapewnić co najmniej 30 GiB wolnego miejsca na dysku. Pozwoli to na zainstalowanie <a href=":Category:Desktop_environment" class="wikilink" title="środowisk graficznych">środowisk graficznych</a>, <a href=":Category:Web_Browser" class="wikilink" title="przeglądarek internetowych">przeglądarek internetowych</a> oraz innych <a href=":Category:Applications" class="wikilink" title="aplikacji graficznych">aplikacji graficznych</a>, typowych dla codziennego użytkowania. 15 GiB może wystarczyć jedynie w przypadku bardzo okrojonej konfiguracji.
 
 <span id="Managing_your_configuration"></span>
 
 ## Zarządzanie konfiguracją
 
-<div class="mw-translate-fuzzy">
+Jak opisano w sekcji <a href="Overview_of_the_NixOS_Linux_distribution#Declarative_Configuration" class="wikilink" title="Overview of the NixOS Linux distribution#Declarative Configuration">Overview of the NixOS Linux distribution#Declarative Configuration</a>, NixOS został zaprojektowany z myślą o konfiguracji deklaratywnej. Oznacza to, że cała konfiguracja systemu – w tym zainstalowane pakiety, usługi systemowe, parametry jądra oraz konta użytkowników – jest określona w plikach konfiguracyjnych, zazwyczaj w pliku `/etc/nixos/configuration.nix`. Ustawienia te można następnie wprowadzać w sposób powtarzalny na różnych maszynach.
 
-Możliwe jest zarządzanie całą konfiguracją przy użyciu metod udokumentowanych w [NixOS official manual](https://nixos.org/manual/nixos/stable/index.html). Jednak większość członków społeczności, którzy używają NixOS na pulpicie, woli zarządzać swoimi konfiguracjami użytkownika (np. „dotfiles”) przy użyciu <a href="Home_Manager" class="wikilink" title="Home Manager">Home Manager</a> (potrzebne cytowanie). Home Manager to narzędzie dla użytkownika do deklarowania tego, co chcesz i jak chcesz to skonfigurować, a zatem byłby używany zamiast większości ustawień, które w innym przypadku umieściłbyś w [configuration.nix](https://nixos.org/manual/nixos/stable/#sec-changing-config) lub przez <a href="FAQ#How_can_I_manage_software_with_nix-env_like_with_configuration.nix.3F" class="wikilink" title="nix-env">nix-env</a>
+Proces zarządzania konfiguracją został opisany w .
 
-</div>
+<span id="System_Configuration"></span>
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-The process for managing your configuration is documented in the .
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-### System Configuration
-
-</div>
+### Konfiguracja Systemu
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
 
 </div>
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-The primary configuration file, `/etc/nixos/configuration.nix`, defines system-wide settings. This includes options like enabling services, managing system users, setting hardware options, and specifying installed packages. Changes are applied with:
-
-</div>
+Główny plik konfiguracyjny, `/etc/nixos/configuration.nix`, określa ustawienia dla całego systemu. Obejmuje to m.in. włączanie usług, zarządzanie użytkownikami systemowymi, konfigurację sprzętu oraz definiowanie zainstalowanych pakietów. Zmiany wprowadza się za pomocą:
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
 
@@ -60,179 +36,89 @@ The primary configuration file, `/etc/nixos/configuration.nix`, defines system-w
 
 </div>
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
+<span id="User_configuration_with_Home_Manager"></span>
 
-### User configuration with Home Manager
+### Konfiguracja użytkownika za pomocą Home Manager
 
-</div>
+Do zarządzania konfiguracjami poszczególnych użytkowników – takimi jak preferencje aplikacji, narzędzia wiersza poleceń czy pliki konfiguracyjne (tzw. dotfiles) – <a href="Home_Manager" class="wikilink" title="Home Manager">Home Manager</a> oferuje wygodne, deklaratywne podejście. Pozwala on użytkownikom określić, jakie programy mają zostać zainstalowane i w jaki sposób powinny zostać skonfigurowane, bez konieczności uwzględniania tych ustawień w ogólnosystemowym pliku [configuration.nix](https://nixos.org/manual/nixos/stable/#sec-changing-config).
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-For managing per-user configurations such as application preferences, command-line tools, and dotfiles, <a href="Home_Manager" class="wikilink" title="Home Manager">Home Manager</a> provides a convenient, declarative approach. It allows users to define which programs should be installed and how they should be configured, without needing to include those settings in the system-wide [configuration.nix](https://nixos.org/manual/nixos/stable/#sec-changing-config).
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-Home Manager can be used independently of the system configuration and works with both traditional setups and newer <a href="Flakes" class="wikilink" title="Flakes">Flakes</a>-based configurations.
-
-</div>
+Home Manager może być używany niezależnie od konfiguracji systemu i współpracuje zarówno z tradycyjnymi konfiguracjami, jak i nowszymi rozwiązaniami opartymi na mechanizmie <a href="Flakes" class="wikilink" title="Flakes">Flakes</a>.
 
 <span id="With_Flakes"></span>
 
 ### Z Flakes
 
-<div class="mw-translate-fuzzy">
+Dla użytkowników poszukujących bardziej uporządkowanego i powtarzalnego sposobu zarządzania konfiguracjami systemu NixOS, coraz większą popularność w społeczności zyskuje mechanizm <a href="Flakes" class="wikilink" title="Flakes">Flakes</a>. Choć wprowadza on pewne nowe koncepcje w porównaniu z tradycyjnymi metodami pracy, wielu użytkowników uważa go za wygodne i przejrzyste podejście do zarządzania konfiguracjami systemu oraz środowisk programistycznych.
 
-Jeśli chcesz bardziej czystą konfigurację NixOS, wciąz eksperymentalna funckja <a href="Flakes" class="wikilink" title="Flakes">Flakes</a> powoduje wiele emocji w społeczności. Zarządzanie Flakes wymaga dobrego podstawowego zrozumienia i niektórych istniejących doświadczeń z ekosystemem Nix.
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-Refer to <a href="NixOS_system_configuration#Defining_NixOS_as_a_flake" class="wikilink" title="NixOS system configuration#Defining NixOS as a flake">NixOS system configuration#Defining NixOS as a flake</a> for details on getting started.
-
-</div>
+Więcej informacji na temat rozpoczęcia używania <a href="Flakes" class="wikilink" title="Flakes">Flakes</a> można znaleźć w sekcji <a href="NixOS_system_configuration#Defining_NixOS_as_a_flake" class="wikilink" title="NixOS system configuration#Defining NixOS as a flake">NixOS system configuration#Defining NixOS as a flake</a>.
 
 <span id="Beyond_initial_setup"></span>
 
 ## Po początkowej konfiguracji
 
-<div class="mw-translate-fuzzy">
+Gdy podstawowa instalacja systemu NixOS zostanie ukończona i będzie działać poprawnie, możesz dalej dostosowywać swój system, korzystając z szeregu opcjonalnych konfiguracji przygotowanych z myślą o użytkowaniu na komputerze stacjonarnym. Listę zalecanych wstępnych konfiguracji systemu znajdziesz w sekcji <a href="NixOS_Installation_Guide#NixOS_configuration" class="wikilink" title="NixOS Installation Guide#NixOS configuration">NixOS Installation Guide#NixOS configuration</a>.
 
-Po zapoznaniu się z ekosystemem Nix i masz funkcjonalną instalację systemu NixOS, prawdopodobnie będziesz zainteresowany dostosowaniem i bardziej szczegółową konfiguracją.
+Do typowych obszarów konfiguracji należą:
 
-</div>
+<span id="Desktop_Environments"></span>
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
+#### Środowiska Graficzne
 
-Common configuration areas include:
+Zainstaluj i skonfiguruj środowiska, takie jak <a href="GNOME" class="wikilink" title="GNOME">GNOME</a>, <a href="KDE_Plasma" class="wikilink" title="KDE Plasma">KDE Plasma</a> lub <a href="Xfce" class="wikilink" title="Xfce">Xfce</a>.
 
-</div>
+Pełną listę można znaleźć w <a href=":Category:Desktop_environment" class="wikilink" title=":Category:Desktop environment">:Category:Desktop environment</a>.
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
+<span id="Window_Managers"></span>
 
-#### Desktop Environments
+#### Menedżery okien
 
-</div>
+Skonfiguruj lekkie lub kafelkowe menedżery okien, takie jak <a href="i3" class="wikilink" title="i3">i3</a>, <a href="Sway" class="wikilink" title="Sway">Sway</a>, <a href="Hyprland" class="wikilink" title="Hyprland">Hyprland</a> lub <a href="xmonad" class="wikilink" title="xmonad">xmonad</a>.
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
+Pełną listę można znaleźć w <a href=":Category:Window_managers" class="wikilink" title=":Category:Window managers">:Category:Window managers</a>
 
-Install and configure full-featured environments such as <a href="GNOME" class="wikilink" title="GNOME">GNOME</a>, <a href="KDE_Plasma" class="wikilink" title="KDE Plasma">KDE Plasma</a>, or <a href="Xfce" class="wikilink" title="Xfce">Xfce</a>.
+<span id="Display_Managers_(Login_Managers)"></span>
 
-</div>
+#### Menedżery wyświetlania (menedżery logowania)
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
+Skonfiguruj menedżery sesji graficznych, takie jak <a href="Gnome" class="wikilink" title="GDM">GDM</a>, <a href="KDE" class="wikilink" title="SDDM">SDDM</a> lub <a href="LightDM" class="wikilink" title="LightDM">LightDM</a>.
 
-See <a href=":Category:Desktop_environment" class="wikilink" title=":Category:Desktop environment">:Category:Desktop environment</a> for a full list.
+<span id="Audio_Setup"></span>
 
-</div>
+#### Konfiguracja dźwięku
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
+Włącz i skonfiguruj systemy <a href=":Category:Audio" class="wikilink" title="obsługi dźwięku">obsługi dźwięku</a>, takie jak <a href="PipeWire" class="wikilink" title="PipeWire">PipeWire</a>, <a href="PulseAudio" class="wikilink" title="PulseAudio">PulseAudio</a> lub <a href="ALSA" class="wikilink" title="ALSA">ALSA</a>.
 
-#### Window Managers
+<span id="Network_Management"></span>
 
-</div>
+#### Zarządzanie siecią
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
+Do zarządzania połączeniami sieciowymi użyj narzędzi takich jak <a href="NetworkManager" class="wikilink" title="NetworkManager">NetworkManager</a> lub <a href="systemd-networkd" class="wikilink" title="systemd-networkd">systemd-networkd</a>.
 
-Set up lightweight or tiling window managers like <a href="i3" class="wikilink" title="i3">i3</a>, <a href="Sway" class="wikilink" title="Sway">Sway</a>, <a href="Hyprland" class="wikilink" title="Hyprland">Hyprland</a>, or <a href="xmonad" class="wikilink" title="xmonad">xmonad</a>.
+<span id="Bluetooth_Support"></span>
 
-</div>
+#### Obsługa Bluetooth
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
+Skonfiguruj <a href="Bluetooth" class="wikilink" title="Bluetooth">Bluetooth</a> za pomocą programu blueman lub innych narzędzi do zarządzania.
 
-See <a href=":Category:Window_managers" class="wikilink" title=":Category:Window managers">:Category:Window managers</a> for a full list.
+<span id="Power_Management"></span>
 
-</div>
+#### Zarządzanie zasilaniem
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
+Skonfiguruj zarządzanie baterią, tryb uśpienia oraz hibernację na <a href="laptop" class="wikilink" title="laptopie">laptopie</a> za pomocą narzędzi takich jak <a href="Laptop#tlp" class="wikilink" title="tlp">tlp</a> lub usług systemu <a href="systemd" class="wikilink" title="systemd">systemd</a>.
 
-#### Display Managers (Login Managers)
+<span id="Printing_and_Scanning"></span>
 
-</div>
+#### Drukowanie i skanowanie
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-Configure graphical session managers such as <a href="Gnome" class="wikilink" title="GDM">GDM</a>, <a href="KDE" class="wikilink" title="SDDM">SDDM</a>, or <a href="LightDM" class="wikilink" title="LightDM">LightDM</a>.
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-#### Audio Setup
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-Enable and configure <a href=":Category:Audio" class="wikilink" title="audio">audio</a> systems like <a href="PipeWire" class="wikilink" title="PipeWire">PipeWire</a>, <a href="PulseAudio" class="wikilink" title="PulseAudio">PulseAudio</a>, or <a href="ALSA" class="wikilink" title="ALSA">ALSA</a>.
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-#### Network Management
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-Use tools such as <a href="NetworkManager" class="wikilink" title="NetworkManager">NetworkManager</a> or <a href="systemd-networkd" class="wikilink" title="systemd-networkd">systemd-networkd</a> for managing <a href="Networking" class="wikilink" title="network">network</a> connections.
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-#### Bluetooth Support
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-Set up <a href="Bluetooth" class="wikilink" title="Bluetooth">Bluetooth</a> with blueman or other management tools.
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-#### Power Management
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-Configure <a href="laptop" class="wikilink" title="laptop">laptop</a> <a href="Power_Management" class="wikilink" title="battery management">battery management</a>, suspend, and hibernation with tools like <a href="Laptop#tlp" class="wikilink" title="tlp">tlp</a> or <a href="systemd" class="wikilink" title="systemd">systemd</a> services.
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-#### Printing and Scanning
-
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-Enable <a href="Cups" class="wikilink" title="Cups">Cups</a> for printer support and tools like Sane for <a href="Scanners" class="wikilink" title="scanning">scanning</a> devices.
-
-</div>
+Włącz <a href="Cups" class="wikilink" title="Cups">Cups</a>, aby uzyskać obsługę drukarek, oraz narzędzia takie jak Sane do obsługi urządzeń <a href="Scanners" class="wikilink" title="skanujących">skanujących</a>.
 
 <span id="Tips_and_tricks"></span>
 
-<div class="mw-translate-fuzzy">
-
-## Modularyzowanie konfiguracji
-
-</div>
+## Wskazówki i porady
 
 <span id="Modularizing_your_configuration_with_modules"></span>
 
-<div class="mw-translate-fuzzy">
-
-### Z modułami NixOS
-
-</div>
+### Modularyzacja konfiguracji za pomocą modułów
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
 
@@ -240,17 +126,12 @@ Enable <a href="Cups" class="wikilink" title="Cups">Cups</a> for printer support
 
 <span id="See_also"></span>
 
-<div class="mw-translate-fuzzy">
+## Zobacz też
 
-### Nauka na przykładzie
-
-</div>
-
-<div class="mw-translate-fuzzy">
-
-Sprawdź <a href="Comparison_of_NixOS_setups" class="wikilink" title="Comparison of NixOS setups">Comparison of NixOS setups</a> dla tabeli porównującej popularne opcje.
-
-</div>
+- <a href="Overview_of_the_NixOS_Linux_distribution" class="wikilink" title="Przegląd dystrybucji Linux NixOS">Przegląd dystrybucji Linux NixOS</a>
+- <a href="Comparison_of_NixOS_setups" class="wikilink" title="Porównanie konfiguracji NixOS">Porównanie konfiguracji NixOS</a> – tabela zestawiająca popularne warianty
+- <a href="Configuration_Collection" class="wikilink" title="Zbiór konfiguracji">Zbiór konfiguracji</a> – obszerna lista dostępna w ramach wiki.
+- <a href="Wil_T_Nix_Guides" class="wikilink" title="Przewodniki Wil T Nix">Przewodniki Wil T Nix</a> – poradniki w formie materiałów wideo w serwisie YouTube
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
 

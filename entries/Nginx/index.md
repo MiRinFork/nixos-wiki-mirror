@@ -49,6 +49,22 @@ security.acme = {
 };
 ```
 
+#### HTTP/2
+
+HTTP/2 is enabled by default and can be disabled via `services.nginx.virtualHosts.`<name>`.http2`.
+
+Note that (as of writing) due to nginx’s implementation, to disable HTTP/2 you have to disable it on all vhosts that use a given IP address / port. If there is one server block configured to enable http2, then it is enabled for all server blocks on this IP. See <https://stackoverflow.com/a/39466948/263061>.
+
+``` nix
+services.nginx = {
+  enable = true;
+  virtualHosts."blog.example.com" = {
+    http2 = false;
+    root = "/var/www/blog";
+  };
+};
+```
+
 #### LEMP stack
 
 (Nginx/MySQL/PHP) in `configuration.nix`

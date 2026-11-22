@@ -117,7 +117,7 @@ As Photoprism runs on its own port, you do want to setup a reverse proxy. That w
 
 ## Storing user data in specific location
 
-NixOS allows you to seperate specific user data from other data that gets accumulated over time. Graham Christensen has written an excellent [blog post](https://grahamc.com/blog/erase-your-darlings/) on how to achieve that with ZFS. This is also possible with other CoW filesystems that have snapshot functionality. Such a setup requires you to specifically *opt-in* into keeping data.
+NixOS allows you to separate specific user data from other data that gets accumulated over time. Graham Christensen has written an excellent [blog post](https://grahamc.com/blog/erase-your-darlings/) on how to achieve that with ZFS. This is also possible with other CoW filesystems that have snapshot functionality. Such a setup requires you to specifically *opt-in* into keeping data.
 
 On of the problem is that PhotoPrism stores it's actual data by default in `/var/lib/private/PhotoPrism`. SystemD is picky about the `/var/lib/private` folder. It won't allow symlinks there, but you can actually bind mount folders.
 
@@ -130,7 +130,7 @@ Specify the bind mounts in your `/etc/nixos/hard-wareconfiguration.nix` like thi
     };
 ```
 
-If you want to have the `originals` folder somewhere else, you can just add it also as seperate bind mount:
+If you want to have the `originals` folder somewhere else, you can just add it also as a separate bind mount:
 
 ``` nix
   fileSystems."/var/lib/private/photoprism" =

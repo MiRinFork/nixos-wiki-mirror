@@ -119,6 +119,49 @@ For user-scoped registries you can do using <a href="Home_Manager" class="wikili
 
 ### **Rootless Podman containers**
 
+#### NixOS oci-containers
+
+NixOS's [oci-containers](https://search.nixos.org/options?query=virtualisation.oci-containers) module also allows running rootless podman containers.
+
+Create a service user to run the rootless container under:
+
+``` nix
+users.groups.my-container = { };
+
+users.users.my-container = {
+  group = "my-container";
+  isSystemUser = true;
+  linger = true;
+  # Podman stores everything in the user's home
+  home = "/var/lib/my-container";
+  createHome = true;
+  # needs to be enabled before Podman's first run as the user
+  autoSubUidGidRange = true;
+};
+```
+
+Configure the container itself:
+
+``` nix
+virtualisation.oci-containers.containers."my-container" = {
+  podman.user = "my-container"; # run Podman under the service user
+
+  # optional: use the same uid/gid inside the container.
+  # useful for bind mounted volumes – filesystem permissions will apply the same way as on the host
+  user = "my-container";
+  extraOptions = [
+    "--userns=keep-id"
+  ];
+
+  # image = "...";
+  # ...
+};
+```
+
+See also `man 1 podman-run` for useful options like [`--userns`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#userns-mode) or [`--group-add`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#group-add-group-keep-groups)
+
+#### Home Manager
+
 Rootless Podman containers can be run using Home Manager's `services.podman` module
 
 Create a user to run the rootless container: Allow the new user to use Home Manager: Set up Home Manager configuration for the new user, e.g. in your `flake.nix`: Set up the container using Home Manager's `services.podman` module. Ensure `${config.home.homeDirectory}/www` exists beforehand

@@ -85,6 +85,47 @@ If you are planning to have your Hister instance be accessible from a public web
   };
 ```
 
+## SearXNG intergration
+
+SearXNG is a free and open-source metasearch engine similar to Hister, but it indexs from multiple search engines at once, if you use SearXNG on Nixos you may wish to add Hister as a custom Search Enigne, the Example below shows how to do such:
+
+``` nix
+# Example of configuration
+{ config, ... }:
+{
+  services.searx = {
+    enable = true;
+      search = {
+        formats = [
+          "html"
+          "json"
+        ];
+      };
+      engines = [
+        {
+          name = "Hister";
+          engine = "json_engine";
+          shortcut = "mls";
+          categories = [ "general" ];
+          paging = false; 
+          search_url = "https://YourDomainOrIpHere/search?q={query}&format=json";
+          results_query = "documents";
+          url_query = "url";
+          title_query = "title";
+          content_query = "metadata/description";
+          thumbnail_query = false;
+          headers = {
+            Authorization = "Bearer supersecreatepaswword"; # Reqired if you disable public on your hister instance
+          };
+        }
+      ];
+    };
+  };
+}
+```
+
+For more information about SearXNG in Nixos, look at the <a href="SearXNG" class="wikilink" title="Searxng Nixos Page">Searxng Nixos Page</a>.
+
 [^1]: <https://hister.org/docs/intro>
 
 [^2]: <https://hister.org/docs/server-setup#>:~:text=Hister%E2%80%99s%20server%20does%20not%20support%20HTTPS%20itself

@@ -44,10 +44,10 @@ To get an SRI hash, which isn't supported by `nix-prefetch-url`, use `nix store 
 
 ## Libraries
 
-- [Original C++ implementation](https://github.com/NixOS/nix/blob/master/src/libutil/hash.cc#L83)
+- [Original C++ implementation](https://github.com/NixOS/nix/blob/be295f042f14eeff4bb38f2d2149ed0f80988514/src/libutil/hash.cc#L68)
 - [Rust implementation](https://github.com/kolloch/nix-base32)
 - [Go implementation](https://gist.github.com/colemickens/27ad622adfaf8c980f3b5066b21604ba)
-- [PHP Implementation](https://github.com/dritter/nix-hasher/blob/master/src/Hasher.php#L18-L49)
+- [PHP Implementation](https://github.com/dritter/nix-hasher/blob/0ba25a6d5b15e6e8374c07987f76429254577eb3/src/Hasher.php#L18)
 - [PHP Implementation (NAR serialization + Hash)](https://github.com/loophp/path-hasher)
 
 ## Further reading

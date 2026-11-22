@@ -110,7 +110,7 @@ You can enable <a href="Git" class="wikilink" title="Git">Git</a>'s <a href="SSH
 {
   programs.git = {
     enable = true;
-    extraConfig = {
+    settings = {
       gpg = {
         format = "ssh";
       };

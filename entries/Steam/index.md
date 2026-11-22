@@ -172,6 +172,23 @@ environment.systemPackages = with pkgs; [
 
 <translate>
 
+#### Proton User Settings
+
+Additionally, you are able to modify proton's `user_settings.py` variables through the package, refer to your proton version's documentation for available variables. Variables already set in the environment, for example in a game's launch options, take precedence. </translate>
+
+``` nix
+programs.steam.extraCompatPackages = [
+  (pkgs.proton-ge-bin.overrideAttrs {
+    userSettings = {
+      PROTON_LOG = "1";
+      DXVK_HUD = "devinfo,fps";
+    };
+  })
+];
+```
+
+<translate>
+
 ### Overriding the Steam package
 
 In some cases, you may need to override the default Steam package to provide missing dependencies or modify its build. Use the `programs.steam.package` option for this. Steam on NixOS runs many games in an FHS environment, but the Steam client itself or certain tools might need extra libraries.

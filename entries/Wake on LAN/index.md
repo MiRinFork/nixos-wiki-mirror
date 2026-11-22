@@ -14,7 +14,7 @@ Wake on LAN can be enabled when the following two conditions are met:
 Prepare BIOS/UEFI:
 
 1.  Enable the Wake on LAN feature. Different motherboard manufacturers use slightly different language for this feature. Look for terminology such as "PCI Power up", "Allow PCI wake up event" or "Boot from PCI/PCI-E".
-2.  (If available in BIOS/UEFI) Make sure that ErP is **disabled**, otherwise your Ethernet card will not be powered and will not be able to recieve any wake-up packets sent form another device.
+2.  (If available in BIOS/UEFI) Make sure that ErP is **disabled**, otherwise your Ethernet card will not be powered and will not be able to receive any wake-up packets sent from another device.
 3.  (If available in BIOS/UEFI) Make sure that "Deep Sx" is **disabled**, otherwise your Ethernet card might not be powered when the computer is powered off (S5 state). Found at *Advanced \> Chipset Configuration \> PCH Configuration \> Deep Sx* in the Aptio Setup Utility, American Megatrends, Inc. Version 2.15.1227, Core Version: 4.6.5.3, BIOS Version 5404 x64 on an *ASUS Z9PE-D8 WS* Mainboard.
 
 ## 2 NixOS Configuration
