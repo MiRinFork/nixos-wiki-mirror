@@ -301,5 +301,7 @@ See <a href="Secure_Boot" class="wikilink" title="Secure Boot">Secure Boot</a>. 
 ## See Also
 
 - [Arch Wiki Security Page](https://wiki.archlinux.org/title/Security)
+- [Paranoid NixOS Setup](https://xeiaso.net/blog/paranoid-nixos-2021-07-18/)
+- [Hardening NixOS After I Got Hacked](https://lantian.pub/en/article/modify-computer/hardening-nixos-after-i-got-hacked.lantian/)
 
 <a href="Category:Guide" class="wikilink" title="Category:Guide">Category:Guide</a> <a href="Category:NixOS" class="wikilink" title="Category:NixOS">Category:NixOS</a> <a href="Category:Security" class="wikilink" title="Category:Security">Category:Security</a>

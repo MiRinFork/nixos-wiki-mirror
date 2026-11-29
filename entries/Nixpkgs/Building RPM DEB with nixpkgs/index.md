@@ -12,9 +12,9 @@ Please note that this page is under construction and the provided information is
 
 To build deb/rpm packages with nix/nixpkgs, it is critical to understand the process. Hence a short intro:
 
-To build a deb or rpm package with nixpkgs, the build process needs a *disk image* which it then uses to boot a virtual machine (as in Qemu). Inside this virtual machine, the deb/rpm package is compiled from a *tarball* and then packaged using the respective tools for deb/rpm packaging.
+To build a deb or rpm package with Nixpkgs, the build process needs a *disk image* which it then uses to boot a virtual machine (as in QEMU). Inside this virtual machine, the deb/rpm package is compiled from a *tarball* and then packaged using the respective tools for deb/rpm packaging.
 
-Luckily, all that requirements are shipped inside nixpkgs itself.
+Luckily, all that requirements are shipped inside Nixpkgs itself.
 
 ## Preparation of the host machine
 
@@ -29,30 +29,31 @@ The configuration file `/etc/nix/nix.conf` was edited for the following contents
 
 This step might not be necessary on a NixOS installation.
 
-## How to build a deb/rpm with nixpkgs
+## How to build a deb/rpm with Nixpkgs
 
-The following approach can be used to try out building a `.deb` package with nixpkgs:
+The following approach can be used to try out building a `.deb` package with Nixpkgs:
 
-1.  Clone the official nixpkgs repository into `~/nixpkgs`
-2.  Add a file to the nixpkgs repository `./deb.nix` with the following contents:
+Create a file called `deb.nix` with the following contents:
 
-(In this scenario, ncurses was built for testing the whole approach)
+(In this scenario, we build ncurses for testing the whole approach)
 
 ``` nix
 let
-  pkgs = (import ./default.nix {});
-  vm    = pkgs.vmTools.diskImageFuns.centos7x86_64 {};
+  pkgs = import <nixpkgs> { };
+  vm = pkgs.vmTools.diskImageFuns.centos7x86_64 { };
   args = {
     diskImage = vm;
     diskImageFormat = "qcow2";
-    src       = pkgs.ncurses.src;
-    name      = "ncurses-deb";
-    buildInputs = [];
+    src = pkgs.ncurses.src;
+    name = "ncurses-deb";
+    buildInputs = [ ];
     meta.description = "No descr";
   };
 in pkgs.releaseTools.debBuild args
 ```
 
-and then this file was called: `nix-build ./deb.nix`.
+and then build it: `nix-build ./deb.nix`.
 
-This loads the relevant disk images from the channel mirror and spins up the Qemu VM to build the package. The deb file (in this case, as we're building a deb with the expression from above) is located in ./result/debs/ after a successful build.
+This loads the relevant disk images from the channel mirror and spins up the QEMU VM to build the package. The deb file (in this case, as we're building a deb with the expression from above) is located in ./result/debs/ after a successful build.
+
+Here, we're using the nixpkgs channel (<nixpkgs>) for convenience but in order to ensure you can build the same thing tomorrow, it is recommended to pin Nixpkgs to a specific Git commit instead.

@@ -162,6 +162,12 @@ $ mvn verify
 
 See also: [Packaging a Maven application with Nix](https://fzakaria.com/2020/07/20/packaging-a-maven-application-with-nix.html) and [buildMavenPackage source](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ma/maven/build-maven-package.nix)
 
+### Gradle
+
+[Gradle](https://gradle.org) is a build tool for Java. The typical build command is
+
+`$ gradle build`
+
 ### Ant
 
 [Ant](https://ant.apache.org/manual/running.html) is a build tool for Java. To build the `compile` target, run

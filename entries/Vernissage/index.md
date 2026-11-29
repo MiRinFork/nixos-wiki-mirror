@@ -139,7 +139,7 @@ services.garage = {
 
 #### Reverse proxy configuration (until anonymous HTTP access is possible)
 
-Until support for anonymous HTTP access is there ([upstream PR](https://git.deuxfleurs.fr/Deuxfleurs/garage/pulls/1306)) you need configure your reverse proxy to redirect unauthenticated file requests to <a href="Garage" class="wikilink" title="Garage">Garage</a>’s web backend.
+Support for anonymous HTTP access will be available in v3.0.0 ([Nixpkgs PR for v3.0.0-beta1](https://github.com/NixOS/nixpkgs/pull/593390)). Until its release, you need configure your reverse proxy to redirect unauthenticated file requests to <a href="Garage" class="wikilink" title="Garage">Garage</a>’s web backend.
 
 ``` nix
 services.nginx.appendHttpConfig = lib.mkAfter ''

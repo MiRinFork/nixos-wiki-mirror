@@ -58,10 +58,6 @@ To enter a password while using remote sudo, add the flag `--ask-sudo-password`.
 
 For a full list of sub-commands and options, see the `nixos-rebuild` man page.
 
-#### Deploying on a different architecture
-
-There is currently a regression within `nixos-rebuild` that causes the local `nixos-rebuild` to invoke the binaries for the target architecture on the local system. This will naturally fail, throwing an *"Exec format error".*[^1] This can be bypassed by running `nixos-rebuild` with the `--fast` flag.
-
 ### Rolling back to a specific generation
 
 As noted earlier, it possible to switch to the previous generation using the command `nixos-rebuild switch --rollback`
@@ -148,5 +144,3 @@ $ nix build /etc/nixos#nixosConfigurations.hostname.config.system.build.toplevel
 <references />
 
 <a href="Category:NixOS" class="wikilink" title="Category:NixOS">Category:NixOS</a>
-
-[^1]: <https://github.com/NixOS/nixpkgs/issues/166499>

@@ -178,7 +178,7 @@ Because the TPM is attached to your computer, it provides no protection against 
 
 # Encrypted /boot
 
-[Libreboot](https://libreboot.org/) supports decrypting boot partition with built-in GRUB.
+[Libreboot 26.01 or older](https://libreboot.org/) supports decrypting boot partition with built-in GRUB.
 
 Example layout of unified LUKS-encrypted btrfs partition:
 

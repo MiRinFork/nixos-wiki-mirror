@@ -108,7 +108,7 @@ When launching wlx-overlay-s in SteamVR (or any OpenVR compositor) it will regis
 
 ## See also
 
-- [Linux VR Adventures Wiki](https://lvra.gitlab.io)
+- [Linux VR Adventures Wiki](https://vronlinux.org/)
 
 </translate>
 
