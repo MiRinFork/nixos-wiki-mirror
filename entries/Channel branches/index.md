@@ -60,14 +60,14 @@ Then, for each **unstable** channel (see above), a particular job at [hydra.nixo
 
 - For NixOS: the [nixos/unstable/tested](http://hydra.nixos.org/job/nixos/unstable/tested) job, which includes some automated NixOS tests.
 - For nixos-small: the [nixos/unstable-small/tested](http://hydra.nixos.org/job/nixos/unstable-small/tested) job.
-- For nixpkgs: the [nixpkgs/unstable/unstable](http://hydra.nixos.org/job/nixpkgs/unstable/unstable) job, which contains some critical release packages.
+- For nixpkgs: the [nixpkgs/unstable/tested](http://hydra.nixos.org/job/nixpkgs/unstable/tested) job, which contains some critical release packages.
 
 ### Success Conditions
 
 For a channel update to succeed, two conditions need to be satisfied:
 
 - Particular jobset evaluation needs to be completely built ie. no more queued jobs, even if some jobs may fail
-- Particular jobset evaluation's tested/unstable job needs to be built succesfully
+- Particular jobset evaluation's tested job needs to be built succesfully
 
 The nixos.org server has a cronjob for which [nixos-channel-scripts](https://github.com/nixOS/nixos-channel-scripts) are executed and poll for the newest jobset that satisfies the above two conditions and trigger a channel update.
 

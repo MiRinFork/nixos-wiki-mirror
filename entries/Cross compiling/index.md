@@ -8,7 +8,7 @@ In order to prepare Nixpkgs for a cross-compiling environment, it needs to be aw
 
 > If you were compiling a program from your system for a Raspberry PI, you would be the `buildPlatform` whereas the Raspberry PI would be the `hostPlatform`.
 
-Furthermore, in order to provide more granular control to declaring dependencies in these environments, Nixpkgs derivations expose an exhaustive set of attributes that can explicitly define when are where dependencies are required. A full reference to these can be found in the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#ssec-stdenv-dependencies-propagated).
+Furthermore, in order to provide more granular control to declaring dependencies in these environments, Nixpkgs derivations expose an exhaustive set of attributes that can explicitly define when and where dependencies are required. A full reference to these can be found in the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#ssec-stdenv-dependencies-propagated).
 
 ## Getting Started
 

@@ -18,7 +18,7 @@ See [this tutorial](https://ostechnix.com/enable-uefi-support-for-kvm-virtual-ma
 
 ### Nested virtualization
 
-If you would like to enable nested virtualization for your guests to run KVM hypervisors inside them, you should enable it as follows: , for example:
+Nested virtualization has been enabled by default for both `kvm_amd` and `kvm_intel` since Linux 4.20[^1]. If you would like to explicitly enable it anyways, you can add it to :
 
 ### Networking
 
@@ -334,3 +334,5 @@ Then you'll need to start the vm, you can do it by sshing into the computer and 
 And finally you can access the VMs GUI through [`https://mydomain.tld:4500/spice/index.html?host=mydomain.tld&port=5959`](https://mydomain.tld:4500/spice/index.html?host=mydomain.tld&port=5959)
 
 <a href="Category:Virtualization" class="wikilink" title="Category:Virtualization">Category:Virtualization</a> <a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a>
+
+[^1]: <https://lore.kernel.org/lkml/20181016225522.13077-1-pbonzini@redhat.com/T/>

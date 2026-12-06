@@ -134,8 +134,11 @@ services.garage = {
 #### Setup
 
 1.  Follow the upstream [Quick Start guide](https://garagehq.deuxfleurs.fr/documentation/quick-start/#creating-a-cluster-layout) to setup your node(s), the S3 bucket and a keypair.
-2.  Enable exposition as a website with `garage bucket website --allow vernissage`
-3.  Optionally set a bucket quota through `garage bucket set-quotas --max-size 25GiB vernissage`
+2.  Enable exposition as a website with `garage bucket website --allow-all --yes vernissage`
+3.  Enable anonymous HTTP access (needs at least garage v3.0.0) with `garage bucket anonymous-access --allow vernissage`
+4.  Optionally set a bucket quota through `garage bucket set-quotas --max-size 25GiB vernissage`
+
+TODO: HTTP access should be limited to only the necessary operations with `--allow-operations` instead of `allow-all`
 
 #### Reverse proxy configuration (until anonymous HTTP access is possible)
 

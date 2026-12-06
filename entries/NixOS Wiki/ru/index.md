@@ -12,7 +12,7 @@
 
 <div class="col-md-5">
 
-... все новости →\]\] }}
+<a href="Special:MyLanguage/Official_NixOS_Wiki:News{{!}}..._все_новости_&amp;rarr;" class="wikilink" title="Special:MyLanguage/Official NixOS Wiki:News{{!}}... все новости &amp;rarr;">Special:MyLanguage/Official NixOS Wiki:News{{!}}... все новости &amp;rarr;</a> }}
 
 </div>
 

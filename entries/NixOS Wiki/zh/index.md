@@ -12,7 +12,7 @@
 
 <div class="col-md-5">
 
-... 查看所有新闻文章 →\]\] }}
+<a href="Special:MyLanguage/Official_NixOS_Wiki:News{{!}}..._查看所有新闻文章_&amp;rarr;" class="wikilink" title="Special:MyLanguage/Official NixOS Wiki:News{{!}}... 查看所有新闻文章 &amp;rarr;">Special:MyLanguage/Official NixOS Wiki:News{{!}}... 查看所有新闻文章 &amp;rarr;</a> }}
 
 </div>
 

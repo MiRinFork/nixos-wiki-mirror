@@ -1,24 +1,18 @@
 <!-- Generated from https://wiki.nixos.org/wikidump.xml.zst. Do not edit by hand. -->
 
-<!-- Source page: Appimage/ja -->
+<!-- Source page: AppImage/zh -->
 
-<languages/>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-[AppImage](https://appimage.org/) is a monolithic packaging format for linux applications. It contains all dependencies in one file that is composed of an executable with a tacked on filesystem.
-
-</div>
+<languages/> [AppImage](https://appimage.org/) 是一种 Linux 应用程序的单体打包格式。它将所有依赖项都包含在一个文件中，该文件由一个可执行文件和一个附加的文件系统组成。
 
 <span id="Usage"></span>
 
-## 使い方
+## 用法
 
 <span id="Run"></span>
 
-### 実行
+### 运行
 
-ほとんどのLinuxディストリビューションでは、`.AppImage`ファイルをダウンロードし、それを実行可能ファイル`chmod +x $AppImage`にして実行するだけです。ただし、AppImageファイルは通常（常にではないにしても）ハードコードされたパス内の特定のシステムライブラリに依存するため、NixOSではそのままでは機能しません。
+在大多数发行版中，只需下载 `.AppImage` 文件，使用 `chmod +x $AppImage` 使其可执行，然后执行即可。但这在 NixOS 中无法直接使用，因为 AppImage 文件通常（即使并非总是）依赖于硬编码路径中的某些系统库。
 
 ``` shell
 $ nix-shell -p appimage-run
@@ -37,17 +31,11 @@ See: <a href="Fixes_for_non-Nix_applications#Flatpak,_Distrobox,_Appimage_and_ot
 
 </div>
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
+<span id="Additional_Packages"></span>
 
-##### Additional Packages
+##### 额外软件包
 
-</div>
-
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-Some appimages still have issues, so you can override for additional pkgs such as
-
-</div>
+部分 AppImage 包仍存在问题，因此您可以用额外软件包进行覆盖，例如
 
 ``` nix
 programs.appimage.enable = true;
@@ -56,6 +44,9 @@ programs.appimage.package = pkgs.appimage-run.override
 {
   extraPkgs = pkgs: 
   [
+    # note that these are just examples and pytorch (a machine learning framework)
+    # triggers a ~3 GiB download as of 2026-11-08
+    # Most programs will not need these packages.
     pkgs.icu
     pkgs.libxcrypt-legacy
     pkgs.python312
@@ -66,13 +57,9 @@ programs.appimage.package = pkgs.appimage-run.override
 
 <span id="Packaging"></span>
 
-### パッケージング
+### 打包
 
-<div class="mw-translate-fuzzy">
-
-[nixpkgs manual on wrapping AppImage packages](https://nixos.org/manual/nixpkgs/stable/#sec-pkgs-appimageTools)を参照してください。要するに、AppImageが抽出され、依存関係がnixビルド依存関係として追加されます。 次の例は、AppImageとしても配布されているプログラム、Qubaの派生です。
-
-</div>
+请参阅 [nixpkgs 手册中包装 AppImage 软件的部分](https://nixos.org/manual/nixpkgs/stable/#sec-pkgs-appimageTools)。简而言之，提取 AppImage，并将所有依赖项添加为 Nix 构建依赖项。 以下示例是 Quba 程序的 Derivation，它以 AppImage 的形式分发。
 
 ``` nix
 {
@@ -114,17 +101,13 @@ appimageTools.wrapType2 rec {
 
 <span id="Configuration"></span>
 
-## 設定
+## 配置
 
 <span id="Register_AppImage_files_as_a_binary_type_to_binfmt_misc"></span>
 
-### AppImageファイルタイプをバイナリタイプとしてbinfmt_miscに登録する
+### 将 AppImage 文件作为二进制类型注册到 binfmt_misc
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
-
-You can tell the <a href="Linux_kernel" class="wikilink" title="Linux kernel">Linux kernel</a> to use an interpreter (e.g. `appimage-run`) when executing certain binary files through the use of [binfmt_misc](https://en.wikipedia.org/wiki/Binfmt_misc#External_links), either by filename extension or magic number matching. Below NixOS configuration registers AppImage files (ELF files with magic number "AI" + 0x02) to be run with `appimage-run` as interpreter:
-
-</div>
+您可以通过 [binfmt_misc](https://en.wikipedia.org/wiki/Binfmt_misc#External_links) 来告诉 <a href="Special:MyLanguage/Linux_kernel" class="wikilink" title="Linux 内核">Linux 内核</a>在执行某些二进制文件时使用哪个解释器（例如 `appimage-run`），具体方式可以通过文件扩展名或魔数匹配来实现。下面的 NixOS 配置会注册 AppImage 文件（魔数为“AI”+ 0x02 的 ELF 文件），并使用 `appimage-run` 作为解释器运行：
 
 ``` nixos
 programs.appimage = {
@@ -133,10 +116,6 @@ programs.appimage = {
 };
 ```
 
-<div class="mw-translate-fuzzy">
-
-この方法では、AppImageファイルを通常のプログラムのように直接呼び出すことができます。
-
-</div>
+这样 AppImage 文件就可以像普通程序一样直接调用。
 
 <a href="Category:Software" class="wikilink" title="Category:Software">Category:Software</a>

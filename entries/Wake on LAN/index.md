@@ -21,7 +21,7 @@ Prepare BIOS/UEFI:
 
 ## 2.1 Enable Wake on Lan for a Network Interface
 
-The following example enables Wake on Lan for **ens3** interface and opens port 9 (WoL UDP Port) for target computer. After enabling, you may need to restart your computer too see these changes take effect.
+The following example enables Wake on Lan for **ens3** interface for target computer. After enabling, you may need to restart your computer too see these changes take effect.
 
 ``` nix
 networking = {
@@ -29,9 +29,6 @@ networking = {
     ens3 = {
       wakeOnLan.enable = true;
     };
-  };
-  firewall = {
-    allowedUDPPorts = [ 9 ];
   };
 };
 ```

@@ -1,6 +1,6 @@
 <!-- Generated from https://wiki.nixos.org/wikidump.xml.zst. Do not edit by hand. -->
 
-<!-- Source page: Appimage/ru -->
+<!-- Source page: AppImage/ru -->
 
 <languages/>
 
@@ -56,6 +56,9 @@ programs.appimage.package = pkgs.appimage-run.override
 {
   extraPkgs = pkgs: 
   [
+    # note that these are just examples and pytorch (a machine learning framework)
+    # triggers a ~3 GiB download as of 2026-11-08
+    # Most programs will not need these packages.
     pkgs.icu
     pkgs.libxcrypt-legacy
     pkgs.python312

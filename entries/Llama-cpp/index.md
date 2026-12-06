@@ -195,8 +195,8 @@ Or alternatively, you can **enable the NixOS service** for llama-cpp, which runs
     # package = pkgs.llama-cpp-rocm;
 
     # Takes care of downloading if model not present
-    modelsPreset = {
-      # Requires 8GB VRAM 
+    settings.models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
+      # Requires 8GB VRAM
       "LFM2.5-8B-A1B" = {
         # Extract from the model URL on HuggingFace
         hf-repo = "unsloth/LFM2.5-8B-A1B-GGUF";
@@ -260,9 +260,9 @@ This is a known issue ([441531](https://github.com/NixOS/nixpkgs/issues/441531))
 }
 ```
 
-#### Migration to nixos-unstable (RFC42)
+#### Migration to 26.11 new settings (RFC42)
 
-Since [RFC42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) was approved, services are being migrated to use `.settings`, including `llama-cpp`. This is already the case for `nixos-unstable`. If you are using unstable, this is how you can migrate your service:
+Since [RFC42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) was approved, services are being migrated to use `.settings`, including `llama-cpp` starting from NixOS 26.11. Migrating the service requires minimal changes:
 
 ``` diff
 {

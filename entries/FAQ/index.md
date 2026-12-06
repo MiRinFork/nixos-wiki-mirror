@@ -300,9 +300,9 @@ Channel update works as follows:
 
 1.  Each channel has a particular job at **hydra.nixos.org** which must succeed:
 
-- For NixOS: the trunk-combined [tested](http://hydra.nixos.org/job/nixos/trunk-combined/tested) job, which contains some automated NixOS tests.
+- For NixOS: the unstable [tested](http://hydra.nixos.org/job/nixos/unstable/tested) job, which contains some automated NixOS tests.
 - For nixos-small: the unstable-small [tested](http://hydra.nixos.org/job/nixos/unstable-small/tested) job.
-- For nixpkgs: the trunk [unstable](http://hydra.nixos.org/job/nixpkgs/trunk/unstable) job, which contains some critical release packages.
+- For nixpkgs: the unstable [tested](http://hydra.nixos.org/job/nixpkgs/unstable/tested) job, which contains some critical release packages.
 
 </translate>
 

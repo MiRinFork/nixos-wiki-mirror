@@ -213,6 +213,8 @@ The following is a minimal working example, which shows how you could combine th
     # erase torrent data when the torrent is deregistered from rtorrent
     # uses new style syntax
     # https://github.com/rakshasa/rtorrent/wiki/Parentheses-and-Braces-Syntax
+    # DANGEROUS! when d.base_path is empty, the entire /var/lib/rtorrent/download directory will be deleted,
+    # see https://github.com/rakshasa/rtorrent/issues/2125
     method.set_key = event.download.erased,delete_erased,((execute.nothrow.bg, rm, -rf, --, ((d.base_path)) ))
 
     dht.mode.set = auto

@@ -14,6 +14,7 @@ The snippet below enables the [OpenCloud](https://github.com/opencloud-eu) servi
   '';
   services.opencloud = {
     enable = true;
+    package = pkgs.opencloud-production; # or pkgs.opencloud for rolling release
     url = "https://cloud.your.domain";
     address = "127.0.0.1";
     port = port;
@@ -36,9 +37,7 @@ This snippet enables the Nginx endpoint for OpenCloud.
       locations."/" = {
         proxyPass = "http://127.0.0.1:9200";
         proxyWebsockets = true;
-        extraConfig = ''
-          proxy_set_header Host $host;
-        '';
+        recommendedProxySettings = true;
       };
     };
   };
