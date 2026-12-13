@@ -10,7 +10,7 @@ However, you can install 'directly from Linux' if:
 
 - You already have a running linux distro
 - You don't want to waste a CD-R (and can't boot from USB)
-- You have a spare partition where to install NixOS ready.
+- You have a spare partition where to install NixOS ready (optional).
 
 One method is described in the manual at <https://nixos.org/manual/nixos/stable/#sec-installing-from-other-distro>. For an alternative method, see below.
 
@@ -203,5 +203,201 @@ Should also work. Please add instructions here.
 Reboot. Select "NixOS LiveCD" from the bootloader menu. If everything is OK, you will see Login prompt asking you to login as root with empty password. ''DO NOT TRUST IT BLINDLY. You probably have your /etc mounted from /dev/sda2 so it contains your old passwd (as well as LiveCD stuff merged into by the means of UnionFS). So if empty password is not working, try your old root password.
 
 Thats it. Now follow the manual (Alt-F8), mount /dev/sda3 as /mnt, do nixos-option and so on.
+
+## Installing from another distribution, on the same partition, with no installation medium
+
+*Not recommanded for NixOS beginners but not super risky either*
+
+With this method, you can install NixOS on the same partition as another distribution and boot into it either via kexec or via dual boot.
+
+There is no installation device involved, NixOS gets installed directly from Nix.
+
+The host OS lives in / while NixOS lives in /nix and /nixos. Both OSs can continue being used in parallel indefinitely, sharing the same /nix/store and possibly other mounts (/home, etc.).
+
+This can be used on a local computer or on a VPS (including those which have very little RAM).
+
+This method is intended to provide an alternative to NIXOS_LUSTRATE, a deprecated feature of NixOS.
+
+For the sake of this demonstration, we will assume the host OS is Debian and it boots using GRUB (as is the case for Vultr VPSs) but this should work with other combos.
+
+#### Setting up Nix (in /nix)
+
+Can be done the usual way with the curl \| bash installer (we prefer multi-users here) but since we're on Debian:
+
+``` bash
+apt-get install nix-bin kexec-tools
+```
+
+We also set up the relevant channel:
+
+``` bash
+NIX_CHANNEL="nixos-26.11"
+nix-channel --remove nixpkgs
+nix-channel --add "https://nixos.org/channels/$NIX_CHANNEL" nixos
+nix-channel --update
+```
+
+#### Setting up NixOS (in /nixos)
+
+``` bash
+mkdir -p /nixos/etc/nixos
+mkdir -p /nixos/boot/efi
+mkdir -p /nixos/nix
+mkdir -p /nixos/debian
+touch /nixos/etc/NIXOS
+
+nix-shell \
+  -I nixpkgs=$HOME/.nix-defexpr/channels/nixos \
+  -p nixos-install-tools \
+  --command "nixos-generate-config --root /nixos"
+```
+
+Setup your NixOS configuration as you normally would, in /nixos/etc/nixos. If this is a VPS, don't forget SSH, firewall, your public key, etc.
+
+###### SSH server key sharing
+
+If you're feeling adventurous, you can share SSH server keys between the two distros in order to avoid MITM warnings (Of course the symlinks will appear invalid when inspected from the Debian side):
+
+``` bash
+mkdir -p /nixos/etc/ssh
+for f in /etc/ssh/ssh_host_* ; do ln -vsf /debian$f /nixos$f ; done
+```
+
+##### Filesystems config
+
+The key part that's specific to this method is the filesystem setup:
+
+``` nixos
+let
+  efiPartition = "/dev/disk/by-uuid/...blah...";
+  rootPartition = "/dev/disk/by-uuid/...blah...";
+in
+{
+  fileSystems."/" = {
+    device = rootPartition;
+    fsType = "ext4";
+    options = [ "X-mount.subdir=/nixos" ];
+  };
+
+  fileSystems."/nix" = {
+    device = rootPartition;
+    fsType = "ext4";
+    options = [ "X-mount.subdir=/nix" ];
+    neededForBoot = true;
+  };
+
+  fileSystems."/debian" = {
+    device = rootPartition;
+    fsType = "ext4";
+  };
+
+  fileSystems."/boot/efi" = {
+    device = efiPartition;
+    fsType = "vfat";
+    options = [
+      "fmask=0077"
+      "dmask=0077"
+    ];
+  };
+}
+```
+
+This is how /nixos becomes / on nixos, but /nix remains /nix, and the old / becomes /debian (so both OSs can see each other). Physically, /nixos /nix and /debian are all on the same ext4 partition.
+
+##### Bootloader config
+
+Also important is the bootloader setup (unless you are going to stick to kexec). Since Debian is using GRUB here:
+
+``` nixos
+  boot.loader.grub.fsIdentifier = "provided"; # So that we can run switch-to-configuration boot from Debian
+  boot.loader.grub.storePath = "/nix/nix/store"; # Little hack because grub doesn't know about subdir
+  boot.loader.grub.enable = true;
+  boot.loader.grub.devices = [ "nodev" ];
+  boot.loader.efi.canTouchEfiVariables = true;  # Not sure if this matters
+  boot.loader.efi.efiSysMountPoint = "/boot/efi";
+```
+
+##### Build it
+
+Then you materialise the NixOS system like so:
+
+``` bash
+SYSTEM=$(nix-build \
+  -I nixpkgs=$HOME/.nix-defexpr/channels/nixos \
+  -I nixos-config=/nixos/etc/nixos/configuration.nix \
+  '<nixpkgs/nixos>' \
+  -A system)
+
+nix-env --set $SYSTEM -p /nix/var/nix/profiles/system
+```
+
+#### Booting into NixOS
+
+##### Kexec
+
+The least risky way to do it is via kexec:
+
+``` bash
+SYSTEM=$(readlink -f /nix/var/nix/profiles/system)
+kexec -l $SYSTEM/kernel --initrd=$SYSTEM/initrd --command-line="init=$SYSTEM/init $(cat $SYSTEM/kernel-params)"
+sync && systemctl kexec
+```
+
+You can iterate by editing the config and rerunning the above commands rather risklessly.
+
+##### Dual boot
+
+To setup dual boot you can run this from the Debian side:
+
+``` bash
+mount --bind /nix /nixos/nix  # Needed for nixos-enter
+nix-shell -I nixpkgs=/root/.nix-defexpr/channels/nixos -p nixos-install-tools \
+    --command 'nixos-enter --root /nixos --command "NIXOS_INSTALL_BOOTLOADER=0 /nix/var/nix/profiles/system/bin/switch-to-configuration boot"'
+
+cat >/etc/grub.d/11_nixos << EOF
+#!/bin/sh
+echo 'source (\$root)/nixos/boot/grub/grub.cfg'
+EOF
+chmod 755 /etc/grub.d/11_nixos
+update-grub
+```
+
+Or if you're feeling lucky you can boot on NixOS by default:
+
+``` bash
+mv -v /etc/grub.d/11_nixos /etc/grub.d/09_nixos && update-grub
+```
+
+Rebooting, you should see something like: ![NixOS/Debian dual booting on the same partition](NixOS_vs_Debian.png "NixOS/Debian dual booting on the same partition")
+
+#### Fully scripted install
+
+... should be possible but is left as an exercise to the reader for now.
+
+#### Dropping one distro
+
+##### Deleting NixOS
+
+Changed your mind about running NixOS on this system? From Debian:
+
+``` bash
+rm -rf /nixos /etc/grub.d/*_nixos
+update-grub
+```
+
+##### Deleting the host OS
+
+From NixOS:
+
+``` bash
+cd /debian
+rm -rf !(boot|nix|nixos)
+```
+
+You will need to carve out/move SSH server keys if they were shared and also be careful if you were sharing a swap file. Clean up inside the /boot is possible but requires care.
+
+#### Notes on other tested combos
+
+- Alphine Linux on Vultr worked fine in dual boot but had no Kexec and couldn't share SSH keys with NixOS for some reason
 
 <a href="Category:Tutorial" class="wikilink" title="Category:Tutorial">Category:Tutorial</a>

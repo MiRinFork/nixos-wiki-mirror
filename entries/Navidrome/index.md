@@ -77,15 +77,4 @@ services.navidrome = {
 };
 ```
 
-#### Enable sharing
-
-Single tracks, albums or playlists can be publicly shared. To enable the feature, add
-
-``` nix
-services.navidrome = {
-  enable = true;
-  settings.EnableSharing = true;
-};
-```
-
 <a href="Category:Server" class="wikilink" title="Category:Server">Category:Server</a>

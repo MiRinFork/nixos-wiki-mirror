@@ -53,7 +53,7 @@ Type "help" for help.
 postgres=# 
 ```
 
-We have to switch to a system user like "postgres" with `sudo -u postgres`, because by default `psql` logs you into the DB user of the same name as the current Linux/system user. By default, NixOS creates a system and DB user names "postgres". So the line `postgres=#` shows that we are now logged-in as DB user "postgres".
+We have to switch to a system user like "postgres" with `sudo -u postgres`, because by default `psql` logs you into the DB user of the same name as the current Linux/system user. By default, NixOS creates a system and DB user named "postgres". So the line `postgres=#` shows that we are now logged-in as DB user "postgres".
 
 Inside `psql` here the most frequent commands are:
 
@@ -354,7 +354,7 @@ Let the service successfully start once, and then stop it. Upon completion, proc
 
     sudo -u postgres pg_upgrade -b "$(nix build --no-link --print-out-paths nixpkgs#postgresql_15.out)/bin" -B /run/current-system/sw/bin -d /var/lib/postgresql/15 -D /var/lib/postgresql/16
 
-If you have let the previous version be depreciated before trying the upgrade, you could use a \`nix-shell\` to get access to the old version of postgresql, but just finding the old build output in the nix store and using that directly for \`-b\` will work well enough.
+If you have let the previous version be deprecated before trying the upgrade, you could use a \`nix-shell\` to get access to the old version of postgresql, but just finding the old build output in the nix store and using that directly for \`-b\` will work well enough.
 
 If this fails with the `Only the install user can be defined in the new cluster` message, you might have some luck using `initdb` to create the data directory by hand instead of relying on the `postgresql` systemd service to do that.
 

@@ -213,7 +213,7 @@ nixosConfigurations = {
 Then you can build the image and associated metadata.
 
 ``` shell-session
-$ nix build .#nixosConfigurations.vm.config.system.build.qemuImage --print-out-paths
+$ nix build .#nixosConfigurations.vm.config.system.build.repartImage --print-out-paths
 /nix/store/znk28bp34bycb3h5k0byb61bwda23q5l-nixos-disk-image
 
 $ nix build .#nixosConfigurations.vm.config.system.build.metadata --print-out-paths
@@ -229,7 +229,7 @@ $ incus image import --alias nixos-gen/custom/jellyfin /nix/store/2snjw9y8brfh5g
 To build and import the VM in one command, follow the steps below.
 
 ``` console
-$ incus image import --alias nixos-gen/custom/jellyfin $(nix build .#nixosConfigurations.vm.config.system.build.metadata --print-out-paths)/tarball/nixos-system-x86_64-linux.tar.xz $(nix build .#nixosConfigurations.vm.config.system.build.qemuImage --print-out-paths)/nixos.qcow2
+$ incus image import --alias nixos-gen/custom/jellyfin $(nix build .#nixosConfigurations.vm.config.system.build.metadata --print-out-paths)/tarball/nixos-system-x86_64-linux.tar.xz $(nix build .#nixosConfigurations.vm.config.system.build.repartImage --print-out-paths)/nixos.qcow2
 
 $ # Image imported with fingerprint: ***
 ```

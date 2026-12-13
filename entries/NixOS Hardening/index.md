@@ -107,6 +107,12 @@ boot.kernelPackages = let
     import ./linux-hardened.nix { inherit pkgs lib; };
 ```
 
+In order to run some software like Chromium, following sysctl parameter is required:
+
+``` nix
+boot.kernel.sysctl."kernel.unprivileged_userns_clone" = true;
+```
+
 ### Lock kernel modules
 
 This option locks kernel modules after the system is initialized. For example it prevents malicious USB devices from exploiting vulnerable kernel modules.
@@ -219,6 +225,9 @@ boot.kernel.sysctl."net.ipv6.conf.default.accept_redirects" = false;
 # Ignore outgoing ICMP redirects (this is ipv4 only)
 boot.kernel.sysctl."net.ipv4.conf.all.send_redirects" = false;
 boot.kernel.sysctl."net.ipv4.conf.default.send_redirects" = false;
+
+# Fixes running some software on linux-hardened like Chromium
+boot.kernel.sysctl."kernel.unprivileged_userns_clone" = true;
 ```
 
 ### Disable Simultaneous Multithreading (SMT)
@@ -260,6 +269,29 @@ environment.variables.SCUDO_OPTIONS = "zero_contents=true";
 environment.memoryAllocator.provider = "graphene-hardened";
 ```
 
+[Nix currently crashes](https://github.com/NixOS/nix/issues/16492) when used with GrapheneOS hardenec_malloc. It can be fixed by disabling mimalloc in Nix definition.
+
+``` nix
+nixpkgs.overlays = [
+  # Disable mimalloc, so grapheneos hardened malloc works
+  (final: prev: {
+    nix = prev.nix.overrideScope (
+      finalScope: prevScope: {
+        withMimalloc = false;
+      }
+    );
+
+    nixVersions = prev.nixVersions // {
+      latest = prev.nixVersions.latest.overrideScope (
+        finalScope: prevScope: {
+          withMimalloc = false;
+        }
+      );
+    };
+  })
+];
+```
+
 Some programs may not work with these memory allocators. You can force them to use the default libc allocator by blacklisting `/etc/ld-nix.so.preload` with a firejail wrap.
 
 ``` nix
@@ -275,6 +307,14 @@ programs.firejail = {
     };
   };
 };
+```
+
+Hiding `/etc/ld-nix.so.preload` from systemd services:
+
+``` nix
+systemd.services.service.serviceConfig.BindReadOnlyPaths = [
+  "/dev/null:/etc/ld-nix.so.preload"
+];
 ```
 
 ### Flush L1 data cache

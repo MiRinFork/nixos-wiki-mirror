@@ -39,6 +39,26 @@ services.ntpd-rs = {
 
 An unofficial curated list of NTS servers can be found on [public-ntp-servers GitHub repository](https://github.com/jauderho/public-ntp-servers).
 
+#### NTS Pool
+
+[Sectime.org](https://sectime.org) is an experimental NTS server pool hosted by the [Trifecta Tech Foundation](https://trifectatech.org/). There are multiple ways of [configuring ntpd-rs](https://docs.ntpd-rs.pendulum-project.org/latest/guide/nts-pool/) to use the pool; One such method is as follows.
+
+``` nixos
+{
+  services.ntpd-rs = {
+    enable = true;
+    # Exclude insecure defaults.
+    useNetworkTimeServers = false;
+    settings.source = [
+      {
+        mode = "nts-pool";
+        address = "ke.sectime.org";
+      }
+    ];
+  };
+}
+```
+
 ### See also
 
 - <a href="NTP" class="wikilink" title="NTP">NTP</a> page, detailing the classical setup of network time synchronization on NIxOS.

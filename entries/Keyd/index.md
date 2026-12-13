@@ -76,7 +76,7 @@ Note that for now, ids MUST be present in the file, so it means that layouts can
 
 ### Disabling Copilot key
 
-An increasing number of new laptops come with a useless Copilot key that you might want to disable or remap. Follow these steps to do so:
+An increasing number of new laptops come with an useless Copilot key that you might want to disable or remap. Follow these steps to do so:
 
 Start a shell with keyd available `nix-shell -p keyd` to monitor what the Copilot key does and see your keyboard id. From that shell, run `sudo keyd monitor` and press the Copilot key.
 

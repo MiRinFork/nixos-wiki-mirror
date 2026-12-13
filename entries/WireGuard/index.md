@@ -226,13 +226,6 @@ After that, set up WireGuard the same way as the <a href="#Peer_setup" class="wi
 
 Same as peer setup, with the following addition:
 
-### Disable rpfilter
-
-``` nix
-# NixOS firewall will block wg traffic because of rpfilter
-networking.firewall.checkReversePath = "loose"; 
-```
-
 ### Route DNS over wg0
 
 This applies to systemd-resolved:

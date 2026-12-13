@@ -22,6 +22,7 @@ This is a list of some of the open source IdP available in nixos. If listed, the
 | Name | nixos module | Language | Wiki | TOTP | Passkeys | LDAP | PAM |
 |----|----|----|----|----|----|----|----|
 | [Zitadel](https://zitadel.com/) | `services.zitadel` | Go | <a href="Zitadel" class="wikilink" title="Zitadel">Zitadel</a> | ✅ | ✅ | ✅ | ❌ |
+| [Keycloak](https://www.keycloak.org) | `services.keycloak` | Java | <a href="Keycloak" class="wikilink" title="Keycloak">Keycloak</a> | ✅ | ✅ | ✅ | ❌ |
 | [Kanidm](https://kanidm.com/) | `services.kanidm` | Rust |  | ✅ | ✅ | ✅ | ✅ |
 | [Dex](https://dexidp.io/) | `services.dex` | Go |  | ❌\* | ❌\* | ✅ | ❌ |
 | [Tinyauth](https://tinyauth.app/) | `services.tinyauth` | Go |  | ✅ | ❌ | ✅ | ❌ |

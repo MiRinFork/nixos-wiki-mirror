@@ -28,9 +28,9 @@ Here is an example, including secret configuration. As you can see, secrets are 
 services.vernissage.api.settings = {
   baseAddress = "https://vernissage.example.com";
   connectionString._secret = pkgs.writeText "vernissage-conn-string" ''
-    postgres://vernissage:PASSWORD@127.0.0.1:5432/vernissage
+    postgres://vernissage:PASSWORD@localhost:5432/vernissage
   '';
-  queueUrl = "redis://127.0.0.1:6379";
+  queueUrl = "redis://127.0.0.1:6379"; # Does not work with localhost
   s3Address = "https://s3.garage.example.com";
   s3Bucket = "vernissage";
   s3AccessKeyId._secret = pkgs.writeText "vernissage-s3-id" ''
@@ -98,7 +98,7 @@ services.nginx = {
 
 ## S3 Object Store
 
-The project suggests to use <a href="Minio" class="wikilink" title="Minio">Minio</a> but since it has been abandoned, <a href="Garage" class="wikilink" title="Garage">Garage</a> is a nearly perfect replacement.
+The project suggests to use <a href="Minio" class="wikilink" title="Minio">Minio</a> but since it has been abandoned, <a href="Garage" class="wikilink" title="Garage">Garage</a> is a perfect replacement.
 
 ### <a href="Garage" class="wikilink" title="Garage">Garage</a>
 
@@ -134,49 +134,5 @@ services.garage = {
 #### Setup
 
 1.  Follow the upstream [Quick Start guide](https://garagehq.deuxfleurs.fr/documentation/quick-start/#creating-a-cluster-layout) to setup your node(s), the S3 bucket and a keypair.
-2.  Enable exposition as a website with `garage bucket website --allow-all --yes vernissage`
-3.  Enable anonymous HTTP access (needs at least garage v3.0.0) with `garage bucket anonymous-access --allow vernissage`
-4.  Optionally set a bucket quota through `garage bucket set-quotas --max-size 25GiB vernissage`
-
-TODO: HTTP access should be limited to only the necessary operations with `--allow-operations` instead of `allow-all`
-
-#### Reverse proxy configuration (until anonymous HTTP access is possible)
-
-Support for anonymous HTTP access will be available in v3.0.0 ([Nixpkgs PR for v3.0.0-beta1](https://github.com/NixOS/nixpkgs/pull/593390)). Until its release, you need configure your reverse proxy to redirect unauthenticated file requests to <a href="Garage" class="wikilink" title="Garage">Garage</a>’s web backend.
-
-``` nix
-services.nginx.appendHttpConfig = lib.mkAfter ''
-  map "$http_content_type:$http_accept" $vernissage_machine {
-    default "127.0.0.1:4200";
-    ~*json  "127.0.0.1:8080";
-  }
-  # Choose the right endpoint for Garage
-  map $request_method $garage_endpoint {
-    default "127.0.0.1:3900$request_uri";
-    GET     "127.0.0.1:3902/$key$is_args$args";
-    HEAD    "127.0.0.1:3902/$key$is_args$args";
-  }
-'';
-
-locations."~ ^/vernissage/(?<key>.+\\.jpg)$" = {
-  recommendedProxySettings = false;
-  proxyPass = "http://$garage_endpoint";
-  extraConfig = ''
-    set $host_header $http_host;
-    if ($request_method ~ ^(GET|HEAD)$ ) {
-      set $host_header "vernissage.web.garage.example.com";
-    }
-    proxy_set_header Host $host_header;
-
-    # Disable buffering to a temporary file.
-    proxy_max_temp_file_size 0;
-
-    # Set remaining recommended proxy settings
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_set_header X-Forwarded-Host $host;
-    proxy_set_header X-Forwarded-Server $hostname;
-  '';
-};
-```
+2.  Enable anonymous HTTP access (needs at least garage v3.0.0) with `garage bucket anonymous-access --allow-operations GetObject --yes vernissage`
+3.  Optionally set a bucket quota through `garage bucket set-quotas --max-size 25GiB vernissage`

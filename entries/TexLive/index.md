@@ -16,6 +16,7 @@ The following Tex Live schemes are available, inspect `texlive.schemes` for full
 | Name of TeX Live package | Name of NixOS-derivation | Comment |
 |----|----|----|
 | Scheme-full | `nixpkgs.texliveFull` | Contains every TeX Live package |
+| Scheme-full | `nixpkgs.texliveFullWithDocs` | Contains every TeX Live package and their documentation |
 | Scheme-medium | `nixpkgs.texliveMedium` | contains everything in the small scheme + more packages and languages |
 | Scheme-small | `nixpkgs.texliveSmall` | contains everything in the basic scheme + xetex, metapost, a few languages. |
 | Scheme-basic | `nixpkgs.texliveBasic` | contains everything in the plain scheme but includes latex. |
@@ -92,6 +93,7 @@ If you get an error message saying “Invalid fontname ‘Latin Modern Roman/ICU
 
 ## Further reading
 
+- [The official texlive documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/texlive.section.md)
 - [The Tex Live Guide 2018](https://www.tug.org/texlive/doc/texlive-en/texlive-en.html)
 - <a href="Tex" class="wikilink" title="Tex">Tex</a> in NixOS-Wiki
 - [Building LaTeX Documents Reproducibly with Nix Flakes](https://flyx.org/nix-flakes-latex/)

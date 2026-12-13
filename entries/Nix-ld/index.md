@@ -221,3 +221,23 @@ It is however a bit long to find all these libraries, so you may want to just co
 ```
 
 Once activated (you may need to reboot the first time you enable nix-ld to make sure the environment variables are properly set), I was for instance able to run blender 4.4.3 using the [unpatched binary provided by the blender foundation](https://download.blender.org/release/Blender4.4/blender-4.4.3-linux-x64.tar.xz), and develop npm projects with `npm install` like in any normal linux distribution.
+
+### Drawbacks of using nix-ld
+
+- Less reproducibility: Binaries can work without explicitly declaring their dependencies
+
+<!-- -->
+
+- Library conflicts: Different applications may require incompatible library versions
+
+<!-- -->
+
+- Not universal: Doesn't fix missing executables, hardcoded filesystem paths, or missing runtime data
+
+<!-- -->
+
+- Global compatibility layer: All unpatched dynamically linked binaries share the configured library environment
+
+<!-- -->
+
+- Extra maintenance: You may need to add libraries manually when applications fail
