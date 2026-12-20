@@ -247,6 +247,35 @@ in
 }
 ```
 
+With flakes you need a `nixpkgs-unstable` input, pass it through `specialArgs`, and then you can use this snippet:
+
+``` nix
+{
+  nixpkgs-unstable,
+  pkgs,
+  ...
+}:
+
+let
+  unstable = nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
+{
+  nixpkgs.overlays = [
+    (self: super: {
+      inherit (unstable) home-assistant;
+    })
+  ];
+
+  disabledModules = [
+    "services/home-automation/home-assistant.nix"
+  ];
+
+  imports = [
+    "${nixpkgs-unstable}/nixos/modules/services/home-automation/home-assistant.nix>
+  ];
+}
+```
+
 # Snippets
 
 ## Reverse Proxying with nginx

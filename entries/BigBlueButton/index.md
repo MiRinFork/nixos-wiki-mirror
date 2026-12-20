@@ -6,7 +6,9 @@
 
 ### Setup
 
-The BigBlueButton server itself [hasn't been packaged yet](https://github.com/ngi-nix/projects/issues/36#issuecomment-5211192339) for NixOS. Meanwhile it is possible to use the standalone web frontend [Greenlight](https://docs.bigbluebutton.org/greenlight/v3/install/), which can be used to manage rooms and connect to other BigBlueButton servers.To enable the Greenlight web frontend for the domain `example.org`, add following confguration.
+The BigBlueButton server itself [hasn't been packaged yet](https://github.com/ngi-nix/projects/issues/36#issuecomment-5211192339) for NixOS. Meanwhile it is possible to use the standalone web frontend [Greenlight](https://docs.bigbluebutton.org/greenlight/v3/install/), which can be used to manage rooms and connect to other BigBlueButton servers.
+
+To enable the Greenlight web frontend for the domain `example.org`, add following confguration.
 
 ``` bash
 services.greenlight = {

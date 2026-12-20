@@ -2,42 +2,27 @@
 
 <!-- Source page: Discord -->
 
-Discord is an instant messaging and VoIP application with lots of functionality. It provides a web interface, though most users would prefer to use a client for interoperability with their system.
+Discord is an instant messaging and VoIP platform available through a web browser or desktop client.
 
 ## Installation
 
-### Official Clients
+### Official clients
 
-Nixpkgs provides all three of Discord's release channels: , , and . Add any of these packages in or `users.users.`<name>`.packages`
+Nixpkgs provides all four of Discord's release channels: , , , and . Add any of these packages in or `users.users.`<name>`.packages`
 
-### Unofficial Clients
+### Unofficial clients
 
-Nixpkgs also provides a vast variety of community developed/modded Discord clients, which can usually serve as drop-in replacements for the official discord client with an extended set of features.
+Nixpkgs provides several alternative Discord clients and modifications for the official desktop client.
 
 **Legcord[^1]** is a lightweight alternative desktop client featuring built-in modding extensibility via Vencord and Equicord. Provided via .
 
 **GoofCord[^2]** is a security oriented fork of Legcord. Provided via .
 
-**BetterDiscord[^3]** enhances Discord desktop app with new features. Installer provided via , but users may prefer to instead run it one-off via cli:
+**OpenAsar[^3]** is an open-source alternative to Discord's `app.asar`.
 
-``` console
-$ nix-shell -p betterdiscordctl --command 'betterdiscordctl install' # nix-legacy
-$ nix run nixpkgs#betterdiscordctl -- install # nix3
+The package is not a standalone client. Enable it by overriding the official Discord package:
 
-$ nix-shell -p betterdiscordctl --command 'betterdiscordctl self-upgrade' # nix-legacy
-$ nix run nixpkgs#betterdiscordctl -- self-upgrade # nix3
-```
-
-**OpenAsar[^4]** is an open-source alternative to Discord's `app.asar`. Provided via without usable client. Users should instead prefer to override the official discord package and add `withOpenASAR = true`:
-
-``` nix
-(discord.override {
-  withOpenASAR = true;
-  #withVencord = true; # complementary
-})
-```
-
-**Vencord[^5]**, the cutest Discord client mod. Provided via . Standalone can be installed by overriding the official Discord package via `withVencord = true`:
+**Vencord[^4]**, the cutest Discord client mod. Provided via . Standalone can be installed by overriding the official Discord package via `withVencord = true`:
 
 ``` nix
 (discord.override {
@@ -46,25 +31,40 @@ $ nix run nixpkgs#betterdiscordctl -- self-upgrade # nix3
 })
 ```
 
-**Vesktop[^6]** is a customizable and privacy friendly desktop app by the developers of Discord's cutest client mod. Provided via . Can be configured in <a href="Home_Manager" class="wikilink" title="Home Manager">Home Manager</a>:
+**Vesktop[^5]** is a customizable and privacy friendly desktop app by the developers of Discord's cutest client mod. Provided via . Can be configured in <a href="Home_Manager" class="wikilink" title="Home Manager">Home Manager</a>:
 
-**Equicord[^7]**, other cutest Discord client mod. Provided via .
+**Equicord[^6]**, a Vencord fork with additional plugins. Provided via , or injected into the official Discord package via `withEquicord = true` (mutually exclusive with `withVencord` and `withMoonlight`):
+
+``` nix
+(discord.override {
+  #withOpenASAR = true; # complementary
+  withEquicord = true;
+})
+```
+
+**Moonlight[^7]** is a Discord client mod focused on user and developer experience. Provided via , or injected into the official Discord package via `withMoonlight = true` (mutually exclusive with `withVencord` and `withEquicord`).
 
 **Equibop[^8]**, a Vesktop fork by Equicord developers. Provided via .
 
-**Dissent[^9]** is a simple, practical Discord client prioritizing speed over feature completeness. Provided via .
+**Dorion[^9]** is a lightweight Tauri-based Discord client supporting themes and plugins. Provided via .
 
-**Discordo[^10]** is a TUI Discord client provided via . *Development in progress, possible crashes and breaking changes.*
+**Dissent[^10]** is a simple, practical Discord client prioritizing speed over feature completeness. Provided via .
 
-**Webcord[^11]** is a Discord and [Spacebar](https://spacebar.chat/) client implemented without using official Discord API. Provided via .
+**Discordo[^11]** is a TUI Discord client provided via . *Development in progress, possible crashes and breaking changes.*
 
-**Ripcord[^12]** is an unfree client for Discord and [Slack](https://slack.com/intl/) with a traditional compact interface for power users. Provided via .
+**Webcord[^12]** is a Discord and [Spacebar](https://spacebar.chat/) client implemented without using official Discord API. Provided via .
+
+**Ripcord[^13]** is an unfree client for Discord and [Slack](https://slack.com/intl/) with a traditional compact interface for power users. Provided via .
+
+### Declarative configuration
+
+For declarative configuration of Discord clients, mods (Vencord, Equicord, etc.), plugins, and themes across NixOS, Home Manager, and nix-darwin, see the third-party [Nixcord](https://github.com/4evy/nixcord) module.
 
 ## Troubleshooting
 
 ### Wayland screen sharing
 
-Since December 2024, Discord Canary supports screen sharing on Wayland. Alternatively, you can use the web version on a browser that supports screen sharing on Wayland, or an <a href="Discord#Unofficial_Clients" class="wikilink" title="unofficial client">unofficial client</a> like *Webcord* or *Vesktop*, both of which have fixed this issue in their own ways.
+Discord supports Wayland screen sharing via PipeWire. To run Discord natively on Wayland, set `NIXOS_OZONE_WL=1` in your environment (see <a href="Wayland#Electron_and_Chromium" class="wikilink" title="Wayland#Electron and Chromium">Wayland#Electron and Chromium</a>).
 
 ### Notifications-related crash
 
@@ -72,75 +72,35 @@ Discord will crash if there is no compatible notification daemon running. This i
 
 ### Start-up crash
 
-Occasionally, Discord's code can become corrupted, causing it to crash on start-up. You can force it to re-download the latest version by deleting the `~/.config/discord/1.0.138`directory, where `1.0.138` is replaced with Discord's current version number (the second line of output when running `discord` from a terminal).
+Occasionally, cached state in Discord's version directory can become corrupted and cause start-up crashes. Deleting `~/.config/discord/`<version> (replacing <version> with the installed Discord version) lets Discord recreate its local state and re-link its modules on the next launch.
 
 ### "Must be your lucky day"
 
-Although Nixpkgs is usually very fast with updates (if you use *nixos-unstable*), you may still run into this issue intermittently. You may override the discord package with a more up-to-date source, or you may disable this popup entirely by adding `"SKIP_HOST_UPDATE": true` to `~/.config/discord/settings.json`:
-
-### Krisp noise suppression
-
-The Krisp noise suppression option will not work on NixOS because the Discord binary is patched before installation, and there is a DRM-style integrity check in the Krisp binary which prevents Krisp from working if the Discord binary is modified. See <https://github.com/NixOS/nixpkgs/issues/195512> and related issues for details. This was fixed in the unstable channel of nixpkgs on August 10, 2026 (PR: <https://github.com/NixOS/nixpkgs/pull/544831>).
-
-#### Python script workaround
-
-One way to enable Krisp noise suppression is by patching the `discord_krisp.node` binary to bypass its DRM verification. Below is a Nix configuration that creates a Python script that patches the binary by modifying specific bytes to bypass the license check:
-
-``` nix
-{ pkgs, ... }:
-let
-  krisp-patcher =
-    pkgs.writers.writePython3Bin "krisp-patcher"
-      {
-        libraries = with pkgs.python3Packages; [
-          capstone
-          pyelftools
-        ];
-        flakeIgnore = [
-          "E501" # line too long (82 > 79 characters)
-          "F403" # 'from module import *' used; unable to detect undefined names
-          "F405" # name may be undefined, or defined from star imports: module
-        ];
-      }
-      (
-        builtins.readFile (
-          pkgs.fetchurl {
-            url = "https://pastebin.com/raw/8tQDsMVd";
-            sha256 = "sha256-IdXv0MfRG1/1pAAwHLS2+1NESFEz2uXrbSdvU9OvdJ8=";
-          }
-        )
-      );
-in
-{
-  environment.systemPackages = [
-    krisp-patcher
-  ];
-}
-```
-
-After adding this to your Nix configuration and rebuilding, make sure Discord is completely closed, and then run:
-
-``` console
-$ krisp-patcher ~/.config/discord/0.0.76/modules/discord_krisp/discord_krisp.node
-```
-
-Once you restart Discord and join a VC, you should see a sound wave icon to the left of the hangup icon.
+Nixpkgs disables Discord's built-in updater by default (`disableUpdates = true`). If you disabled that option or manage `settings.json` read-only (for example via Home Manager), add both flags to `~/.config/discord/settings.json`:
 
 ### Text-to-Speech
 
-TTS is disabled by default; you may enable it via an override:
+TTS is enabled by default on Linux. To disable it via an override (or at runtime by setting `NIXOS_SPEECH=False`):
 
 ``` nix
 (pkgs.discord.override {
-  withTTS = true;
+  withTTS = false;
 })
 ```
 
-### Discord RPC not functioning
+### Discord Rich Presence
 
-Install **arRPC**[^13]:
+The official Discord desktop client provides its own RPC server. Vesktop also includes built-in Rich Presence support, which can be enabled in its settings.[^14]
+
+For Discord Web and third-party clients without built-in RPC support, provides an experimental implementation of Discord's RPC server.[^15]
+
+A compatible client-side integration is also required, such as Vencord's WebRichPresence (arRPC) plugin.
 
 Or add the following to your Home Manager configuration:
+
+## References
+
+<references />
 
 <a href="Category:Applications" class="wikilink" title="Category:Applications">Category:Applications</a> <a href="Category:Gaming" class="wikilink" title="Category:Gaming">Category:Gaming</a>
 
@@ -148,24 +108,28 @@ Or add the following to your Home Manager configuration:
 
 [^2]: <https://github.com/Milkshiift/GoofCord>
 
-[^3]: <https://github.com/BetterDiscord/BetterDiscord>
+[^3]: <https://github.com/GooseMod/OpenAsar>
 
-[^4]: <https://github.com/GooseMod/OpenAsar>
+[^4]: <https://github.com/Vendicated/Vencord>
 
-[^5]: <https://github.com/Vendicated/Vencord>
+[^5]: <https://github.com/Vencord/Vesktop>
 
-[^6]: <https://github.com/Vencord/Vesktop>
+[^6]: <https://github.com/equicord/equicord>
 
-[^7]: <https://github.com/equicord/equicord>
+[^7]: <https://moonlight-mod.github.io>
 
 [^8]: <https://github.com/Equicord/equibop>
 
-[^9]: <https://github.com/diamondburned/dissent>
+[^9]: <https://github.com/SpikeHD/Dorion>
 
-[^10]: <https://github.com/ayn2op/discordo>
+[^10]: <https://github.com/diamondburned/dissent>
 
-[^11]: <https://github.com/SpacingBat3/WebCord>
+[^11]: <https://github.com/ayn2op/discordo>
 
-[^12]: <https://cancel.fm/ripcord/>
+[^12]: <https://github.com/SpacingBat3/WebCord>
 
-[^13]: <https://github.com/OpenAsar/arrpc>
+[^13]: <https://cancel.fm/ripcord/>
+
+[^14]: <https://github.com/Vencord/Vesktop/releases/tag/v1.6.9>
+
+[^15]: <https://github.com/OpenAsar/arrpc>

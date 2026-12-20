@@ -54,28 +54,28 @@ OpenCloud doesn't natively support CalDAV and CardDAV but can serve as a proxy t
       routes = [
         {
           endpoint = "/caldav/";
-          backend = "127.0.0.1:5232";
+          backend = "http://127.0.0.1:5232";
           remote_user_header = "X-Remote-User";
           skip_x_access_token = true;
           additional_headers = [{"X-Script-Name" = "/caldav";}];
         }
         {
           endpoint = "/.well-known/caldav";
-          backend = "127.0.0.1:5232";
+          backend = "http://127.0.0.1:5232";
           remote_user_header = "X-Remote-User";
           skip_x_access_token = true;
           additional_headers = [{"X-Script-Name" = "/caldav";}];
         }
         {
           endpoint = "/carddav/";
-          backend = "127.0.0.1:5232";
+          backend = "http://127.0.0.1:5232";
           remote_user_header = "X-Remote-User";
           skip_x_access_token = true;
           additional_headers = [{"X-Script-Name" = "/carddav";}];
         }
         {
           endpoint = "/.well-known/carddav";
-          backend = "127.0.0.1:5232";
+          backend = "http://127.0.0.1:5232";
           remote_user_header = "X-Remote-User";
           skip_x_access_token = true;
           additional_headers = [{"X-Script-Name" = "/carddav";}];

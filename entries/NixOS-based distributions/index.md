@@ -187,6 +187,16 @@ This table lists a non-exhaustive selection of Linux distributions based on NixO
 <td><p>Unofficial NixOS fork with a FreeBSD kernel.</p></td>
 </tr>
 <tr>
+<td><p><a href="https://nixithos.org/">NixithOS</a></p></td>
+<td><p><a href="https://github.com/YoungEscapist/nixithos">https://github.com/YoungEscapist/nixithos</a></p></td>
+<td><ul>
+<li>Based on NixOS</li>
+<li>Alternative PID 1</li>
+</ul></td>
+<td><p>Released</p></td>
+<td><p>Experimental x86-64 distribution that translates service definitions from NixOS modules for use with s6, dinit, runit, OpenRC or Finit. The installer lets users select the init system.</p></td>
+</tr>
+<tr>
 <td><p>NixNG</p></td>
 <td><p><a href="https://github.com/nix-community/NixNG/">https://github.com/nix-community/NixNG/</a></p></td>
 <td><ul>

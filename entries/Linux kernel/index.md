@@ -207,7 +207,7 @@ The following example shows how to configure NixOS to compile and boot a kernel 
 
 ### Packaging out-of-tree kernel modules
 
-There are a couple of steps that you will most likely need to do a couple of things. Here is an annotated example:
+There are a couple of steps that you will most likely need to do. Here is an annotated example:
 
 ``` nix
 { stdenv, lib, fetchFromGitHub, kernel, kernelModuleMakeFlags, kmod }:
@@ -224,7 +224,7 @@ stdenv.mkDerivation rec {
   };
 
   sourceRoot = "source/linux/v4l2loopback";
-  hardeningDisable = [ "pic" "format" ];                                             # 1
+  hardeningDisable = [ "pic" "format" ];                                    # 1
   nativeBuildInputs = kernel.moduleBuildDependencies;                       # 2
 
   makeFlags = kernelModuleMakeFlags ++ [
@@ -249,11 +249,23 @@ stdenv.mkDerivation rec {
 
 3\. Some kernel modules try guess the kernel version based on the running kernel via `uname`. Usually they save this information in a makefile variable like `KERNELRELEASE`. If this is the case you can override the kernel version via `makeFlags`. The right kernel version string can be found in `kernel.modDirVersion`.
 
-4\. You need to find out how the build environment (Makefile in general) finds the kernel tree. This is sometimes `KDIR` and sometimes `KERNEL_DIR`.
+4\. You need to find out how the build environment (Makefile in general) finds the kernel tree. This is sometimes `KDIR` , sometimes `KERNEL_DIR`, sometimes `KERNEL_SRC`.
 
-5\. Lastly it is required to give the kernel build system the right location where to install the kernel module. This is done by setting `INSTALL_MOD_PATH` to `$out` Otherwise an error like `mkdir: cannot create directory '/lib': Permission denied` is generated.
+5\. It is required to give the kernel build system the right location where to install the kernel module. This is done by setting `INSTALL_MOD_PATH` to `$out` Otherwise an error like `mkdir: cannot create directory '/lib': Permission denied` is generated.
 
-You can then call your program using something like `let yourprogram = config.boot.kernelPackages.callPackage ./your-derivation.nix {}; in …` (or if you want to compile it for the default kernel used by nix you can use `pkgs.linuxPackages.callPackage` but be aware that if you install it on a system running another kernel it will not work) and install the module in the kernel using `boot.extraModulePackages = [ yourprogram ];`.
+Additionally, if your out-of-tree kernel module provides a Makefile with an `install` target (this is common), then you will need to override the Make target for `installPhase` in your package to make it use the kernel's `modules_install` target instead, so that the modules' .ko.cer files are created correctly (see [this issue](https://github.com/NixOS/nixpkgs/issues/575192)):
+
+``` nix
+  installTargets = [ "modules_install" ];
+  # You may need these too:
+  # installFlags = [
+  #   "-C"
+  #   "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+  #   "M=$(PWD)"
+  # ];
+```
+
+You can then call your program using something like `let yourprogram = config.boot.kernelPackages.callPackage ./your-derivation.nix {}; in …` (or if you want to compile it for the default kernel used by nix you can use `pkgs.linuxPackages.callPackage`, but be aware that if you install it on a system running another kernel it will not work) and install the module in the kernel using `boot.extraModulePackages = [ yourprogram ];`.
 
 ### Developing out-of-tree kernel modules
 

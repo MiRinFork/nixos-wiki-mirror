@@ -98,13 +98,7 @@ To see the status of the upgrade timer, run:
 
 ### Git "repository is not owned by current user"
 
-The flake repository directory is not owned by root, which nixos-upgrade runs as. To fix this, add the following to
-
-``` bash
-/root/.gitconfig
-```
-
-  
+The flake repository directory is not owned by root, which nixos-upgrade runs as. To fix this, add the following to your configuration:
 
 ### Git "fatal: unable to auto-detect email address"
 

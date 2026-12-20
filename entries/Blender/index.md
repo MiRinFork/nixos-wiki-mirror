@@ -14,7 +14,7 @@ environment.systemPackages = with pkgs; [
 ];
 ```
 
-If you want to install Blender with support for compute APIs, see: <a href="#Advanced_installation" class="wikilink" title="#Advanced installation">#Advanced installation</a>
+If you want to install Blender with support for compute APIs, see: <a href="#Advanced_installation" class="wikilink" title="Advanced installation">Advanced installation</a>
 
 ## Configuration
 
@@ -69,11 +69,11 @@ The Blendfarm network renderer for Blender is handled by . A very simple example
 
 ## Advanced installation
 
-- <a href="#Binary_packages" class="wikilink" title="#Binary packages">#Binary packages</a> for Blender binary packages with support for all APIs
-- <a href="#CUDA_&amp;_OptiX" class="wikilink" title="#CUDA &amp; OptiX">#CUDA &amp; OptiX</a> for support for NVIDIA's CUDA & OptiX
-- <a href="#HIP" class="wikilink" title="#HIP">#HIP</a> for support for AMD's HIP
-- <a href="#oneAPI" class="wikilink" title="#oneAPI">#oneAPI</a> for support for Intel's oneAPI
-- <a href="#Last_resorts" class="wikilink" title="#Last resorts">#Last resorts</a> if all other methods don't work for your situation
+- <a href="#Binary_packages" class="wikilink" title="Binary packages">Binary packages</a> for Blender binary packages with support for all APIs
+- <a href="#CUDA_&amp;_OptiX" class="wikilink" title="CUDA &amp; OptiX">CUDA &amp; OptiX</a> for support for NVIDIA's CUDA & OptiX
+- <a href="#HIP" class="wikilink" title="HIP">HIP</a> for support for AMD's HIP
+- <a href="#oneAPI" class="wikilink" title="oneAPI">oneAPI</a> for support for Intel's oneAPI
+- <a href="#Other_methods" class="wikilink" title="Other methods">Other methods</a>
 
 ### Binary packages
 
@@ -81,11 +81,11 @@ These are alternative distribution methods that package the Blender binaries, me
 
 #### Steam
 
-Installing [Blender through Steam](https://store.steampowered.com/app/365670/Blender/) will run Linux native Blender in the Steam Runtime environment, and it will receive automatic updates through Steam. Note that if you make Steam run the Windows version (through Proton) by selecting "Force the use of a specific Steam Play compatibility tool" under Properties \> Compatibility, the APIs will fail as they will not have the relevant Windows drivers.
+Installing [Blender through Steam](https://store.steampowered.com/app/365670/Blender/) will run Linux native Blender in the Steam Runtime environment, and it will receive automatic updates through Steam. Note that if you make Steam run the Windows version (through Proton) by selecting "Force the use of a specific Steam Play compatibility tool" under Properties \> Compatibility, the APIs will fail as they will not have the relevant Windows drivers. To use a different version than the default (latest stable), go to Properties \> Game Versions & Betas.
 
 #### The blender-bin flake
 
-The unofficial [blender-bin](https://github.com/edolstra/nix-warez/tree/master/blender) flake, provided by edolstra, packages the binary release of Blender for NixOS, and hosts it on FlakeHub [here](https://flakehub.com/flake/edolstra/blender-bin?view=usage). The following demonstrates how to add the flake to a <a href="NixOS_system_configuration#Defining_NixOS_as_a_flake" class="wikilink" title="flake-based configuration">flake-based configuration</a>.
+The unofficial [blender-bin](https://github.com/edolstra/nix-warez/tree/master/blender) flake, provided by edolstra, packages the binary release of Blender for NixOS, and hosts it on FlakeHub [here](https://flakehub.com/flake/edolstra/blender-bin?view=usage). However, it has not been updated since Blender 5.0.1. The following demonstrates how to add the flake to a <a href="NixOS_system_configuration#Defining_NixOS_as_a_flake" class="wikilink" title="flake-based configuration">flake-based configuration</a>.
 
 ### CUDA & OptiX
 
@@ -113,11 +113,11 @@ Compiling Blender is very resource-intensive, so if you are unable to use a bina
 
 #### Community flakes
 
-In addition to the <a href="#The_blender-bin_Flake" class="wikilink" title="#blender-bin flake">#blender-bin flake</a>, there is also [blender-cuda-nixos](https://github.com/adithyagenie/blender-cuda-nixos), which compiles Blender with `cudaSupport` enabled and caches it on cachix so you don't need to build it yourself. For the most up-to-date instructions on adding it to your configuration, see its [README](https://github.com/adithyagenie/blender-cuda-nixos/blob/master/README.md).
+In addition to the <a href="#The_blender-bin_Flake" class="wikilink" title="blender-bin flake">blender-bin flake</a>, there is also [blender-cuda-nixos](https://github.com/adithyagenie/blender-cuda-nixos), which compiles Blender with `cudaSupport` enabled and caches it on cachix so you don't need to build it yourself. For the most up-to-date instructions on adding it to your configuration, see its [README](https://github.com/adithyagenie/blender-cuda-nixos/blob/master/README.md).
 
 ### HIP
 
-With the deprecation of the `blender-hip` package,[^1] the easiest way to add Blender with HIP support is now with the `pkgsRocm.blender` package. Other methods are to use the `rocmSupport` config variable, or to use a <a href="#Binary_Packages" class="wikilink" title="#Binary Package">#Binary Package</a>.
+With the deprecation of the `blender-hip` package,[^1] the easiest way to add Blender with HIP support is now with the `pkgsRocm.blender` package. Other methods are to use the `rocmSupport` config variable, or to use a <a href="#Binary_Packages" class="wikilink" title="Binary Package">Binary Package</a>.
 
 The below example is Blender-specific. For more general information on enabling ROCm/HIP in your configuration, see: <a href="AMD_GPU#Enabling_ROCm_&amp;_HIP_For_Packages" class="wikilink" title="AMD GPU#Enabling ROCm &amp; HIP For Packages">AMD GPU#Enabling ROCm &amp; HIP For Packages</a>.
 
@@ -138,11 +138,11 @@ environment.systemPackages = with pkgs; [
 
 ### oneAPI
 
-Currently, Nixpkgs has extremely limited oneAPI support (see ), which is explicitly blocking . As such, the current only way to have oneAPI support on NixOS is through one of the <a href="#Binary_Packages" class="wikilink" title="#Binary Packages">#Binary Packages</a>.
+Currently, Nixpkgs has extremely limited oneAPI support (see ), which is explicitly blocking . As such, the current only way to have oneAPI support on NixOS is through one of the <a href="#Binary_Packages" class="wikilink" title="Binary Packages">Binary Packages</a>.
 
-### Last resorts
+### Other methods
 
-If nothing else works for your situation, you can also download the Blender binary from [blender.org](https://www.blender.org/download/) and run it in NixOS using a program like <a href="Nix-ld" class="wikilink" title="nix-ld">nix-ld</a> or [nix-alien](https://github.com/thiagokokada/nix-alien), patch the binary manually (see: <a href="Packaging/Binaries" class="wikilink" title="Packaging/Binaries">Packaging/Binaries</a>), or try using a container like <a href="Distrobox" class="wikilink" title="Distrobox">Distrobox</a> (see: [Distrobox: Using the GPU Inside the Container](https://distrobox.it/useful_tips/#using-the-gpu-inside-the-container)).
+You can also download the Blender binary from [blender.org](https://www.blender.org/download/) and run it using a program like <a href="Steam#FHS_environment_only" class="wikilink" title="steam-run">steam-run</a>, <a href="Nix-ld" class="wikilink" title="nix-ld">nix-ld</a> or [nix-alien](https://github.com/thiagokokada/nix-alien), patch the binary manually (see: <a href="Packaging/Binaries" class="wikilink" title="Packaging/Binaries">Packaging/Binaries</a>), or try using a container like <a href="Distrobox" class="wikilink" title="Distrobox">Distrobox</a> (see: [Distrobox: Using the GPU Inside the Container](https://distrobox.it/useful_tips/#using-the-gpu-inside-the-container)).
 
 ## Known issues
 

@@ -85,7 +85,7 @@ Refer to <a href="SSH_public_key_authentication" class="wikilink" title="SSH pub
 
 Create a directory that stores encrypted secrets. For example: </translate>
 
-``` bash
+``` shell-session
 # mkdir /etc/nixos/secrets
 ```
 
@@ -95,7 +95,7 @@ Create a directory that stores encrypted secrets. For example: </translate>
 
 Create a secret file and encrypt it by running: </translate>
 
-``` bash
+``` shell-session
 # cd /etc/nixos/secrets
 # agenix -e secret1.age
 ```

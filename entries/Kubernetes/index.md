@@ -355,7 +355,7 @@ Nix might pull in `coredns` and `etcd` images that are incompatible with arm, To
 There are various community projects aimed at facilitating working with Kubernetes combined with Nix:
 
 - [kubernix](https://github.com/saschagrunert/kubernix): simple setup of development clusters using Nix
-- [kubenix](https://kubenix.org/): [GitHub (updated 2023)](https://github.com/hall/kubenix)
+- [kubenix](https://kubenix.org/): [GitHub (last release in 2024)](https://github.com/hall/kubenix)
 - [nixos-ha-kubernetes](https://github.com/justinas/nixos-ha-kubernetes)
 - [nixhelm](https://github.com/nix-community/nixhelm): generates nix expressions from a selection of helm charts
 - [helmfile-nix](https://github.com/reMarkable/helmfile-nix): wrapper around <a href="Helm_and_Helmfile" class="wikilink" title="Helmfile">Helmfile</a> to allow writing helmfiles in the nix language

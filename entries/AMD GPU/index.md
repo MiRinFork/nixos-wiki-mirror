@@ -99,8 +99,7 @@ Or override specific packages
 
 ``` nix
 environment.systemPackages = with pkgs; [
-  (ffmpeg-full.override { config.rocmSupport = true; })
-  pkgsRocm.ffmpeg-full # equivalent to (ffmpeg-full.override {config.rocmSupport=true;}) for packages in ROCm Release attrPaths
+  pkgsRocm.ffmpeg-full
 ];
 ```
 
@@ -133,7 +132,7 @@ environment.variables = {
 For graphics cards older than GCN 1 — or for any GCN using the "radeon" driver — enable OpenCL by adding Clover *instead of* the ROCm ICD:
 
 ``` nix
-hardware.opengl.extraPackages = with pkgs; [
+hardware.graphics.extraPackages = with pkgs; [
   # OpenCL support for the older Radeon R300, R400, R500,
   # R600, R700, Evergreen, Northern Islands,
   # Southern Islands (radeon), and Sea Islands (radeon)

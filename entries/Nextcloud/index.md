@@ -8,9 +8,11 @@ This article extends the documentation in the [NixOS manual](https://nixos.org/m
 
 ## Setup
 
-A minimal example to get the latest Nextcloud version (for your specific NixOS release) running on localhost should look like this, replacing `PWD` with a 10+ char password that meets [Nextcloud's default password policy](https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/user_password_policy.html).
+A minimal example to get the latest Nextcloud version (for your specific NixOS release) running on localhost should look like this:
 
-After that you will be able to login into your Nextcloud instance at `http://localhost` with user `root` and password `PWD` as configured above.
+After that you will need to run `nextcloud-occ user:add `<username>` && nextcloud-occ group:adduser admin `<username>. This needs a 10+ char password that meets [Nextcloud's default password policy](https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/user_password_policy.html).
+
+You will then be able to login into your Nextcloud instance at `http://localhost` with user <username> and the password you provided.
 
 ## Configuration
 

@@ -54,6 +54,33 @@ An [upstream PR](https://patch-diff.githubusercontent.com/raw/sddm/sddm/pull/210
 
 ## Installing themes
 
-You can install and configure a theme like so
+You can install and configure a theme like so **Troubleshooting Themes** ----Check if the theme was installed in the right Folder
+
+``` bash
+command ls /run/current-system/sw/share/sddm/themes/
+
+
+#USER@SYSTEM:~/ > command ls /run/current-system/sw/share/sddm/themes/
+# You should see >>
+#elarun  maldives  maya  sddm-astronaut-theme  sugar-dark
+```
+
+Sometimes SDDM reverts to standard in this case you need to add it as an extra package in to SDDM
+
+Example while using Niri window manager for <https://search.nixos.org/packages?channel=unstable&query=sddm-astronaut#show=sddm-astronaut>
+
+``` nixos
+services.displayManager.sddm = {
+  enable = true;
+  wayland.enable = true;
+  theme = "sddm-astronaut-theme";
+  extraPackages = [ pkgs.sddm-astronaut ];
+};
+
+environment.systemPackages = with pkgs; [
+  sddm-astronaut
+  # ... your other packages
+];
+```
 
 <a href="Category:Display_Manager" class="wikilink" title="Category:Display Manager">Category:Display Manager</a>

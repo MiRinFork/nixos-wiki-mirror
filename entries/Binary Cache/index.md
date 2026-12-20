@@ -131,6 +131,9 @@ services.nix-serve = {
 
   # Note: You don't need to give nix-serve ownership of the file because systemd reads it.
   secretKeyFile = "/var/secrets/nix-cache-priv-key";
+
+  # Required on 26.11: https://github.com/NixOS/nixpkgs/issues/596437
+  package = pkgs.nix-serve-ng;
 };
 ```
 
@@ -413,6 +416,7 @@ To do an offline install (providing your binary cache contains all the packages 
 <!-- -->
 
 - [Nix Binary Cache for MacOS/Nix-Darwin with Attic](https://discourse.nixos.org/t/nix-binary-cache-for-macos-nix-darwin-with-attic/40118)
+- <a href="Harmonia" class="wikilink" title="Harmonia: Simple Binary Cache">Harmonia: Simple Binary Cache</a>
 
 [^1]: 
 

@@ -2,7 +2,7 @@
 
 <!-- Source page: Forgejo -->
 
-[Forgejo](https://forgejo.org/) is a lightweight <a href="wikipedia:Software_forge" class="wikilink" title="software forge">software forge</a>, with a highlight on being completely free software. It's a fork of <a href="Gitea" class="wikilink" title="Gitea">Gitea</a>.
+[Forgejo](https://forgejo.org/) is a lightweight free and open-source <a href="wikipedia:Software_forge" class="wikilink" title="software forge">software forge</a>. It was forked from <a href="Gitea" class="wikilink" title="Gitea">Gitea</a>.
 
 This article extends the documentation in the [NixOS manual](https://nixos.org/manual/nixos/stable/#module-forgejo).
 
@@ -143,7 +143,7 @@ Naturally, instead of sops, you may use any file or secret manager, as explained
 
 ## Adding a custom theme to Forgejo
 
-Its possible to [customize the CSS styles and HTML templates of Forgejo](https://forgejo.org/docs/latest/contributor/customization/) declaratively using Nix. In this simple example i will show you how to: Create a basic theme, set it as the default theme and modify the home template.
+Its possible to [customize the CSS styles and HTML templates of Forgejo](https://forgejo.org/docs/latest/contributor/customization/) declaratively using Nix. This example shows how to create a basic theme, set it as the default theme, and modify the home template:
 
 ## See also
 

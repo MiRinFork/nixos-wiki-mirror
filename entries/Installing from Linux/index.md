@@ -240,16 +240,12 @@ nix-channel --update
 #### Setting up NixOS (in /nixos)
 
 ``` bash
-mkdir -p /nixos/etc/nixos
-mkdir -p /nixos/boot/efi
-mkdir -p /nixos/nix
-mkdir -p /nixos/debian
-touch /nixos/etc/NIXOS
-
 nix-shell \
   -I nixpkgs=$HOME/.nix-defexpr/channels/nixos \
   -p nixos-install-tools \
   --command "nixos-generate-config --root /nixos"
+
+touch /nixos/etc/NIXOS
 ```
 
 Setup your NixOS configuration as you normally would, in /nixos/etc/nixos. If this is a VPS, don't forget SSH, firewall, your public key, etc.
@@ -260,7 +256,7 @@ If you're feeling adventurous, you can share SSH server keys between the two dis
 
 ``` bash
 mkdir -p /nixos/etc/ssh
-for f in /etc/ssh/ssh_host_* ; do ln -vsf /debian$f /nixos$f ; done
+for f in /etc/ssh/ssh_host_* ; do ln -vsf /host-root$f /nixos$f ; done
 ```
 
 ##### Filesystems config
@@ -286,7 +282,7 @@ in
     neededForBoot = true;
   };
 
-  fileSystems."/debian" = {
+  fileSystems."/host-root" = {
     device = rootPartition;
     fsType = "ext4";
   };
@@ -302,14 +298,14 @@ in
 }
 ```
 
-This is how /nixos becomes / on nixos, but /nix remains /nix, and the old / becomes /debian (so both OSs can see each other). Physically, /nixos /nix and /debian are all on the same ext4 partition.
+This is how /nixos becomes / on nixos, but /nix remains /nix, and the old / becomes /host-root (so both OSs can see each other). Physically, /nixos /nix and /host-root are all on the same ext4 partition.
 
 ##### Bootloader config
 
 Also important is the bootloader setup (unless you are going to stick to kexec). Since Debian is using GRUB here:
 
 ``` nixos
-  boot.loader.grub.fsIdentifier = "provided"; # So that we can run switch-to-configuration boot from Debian
+  boot.loader.grub.fsIdentifier = "provided"; # So that we can run switch-to-configuration boot from the host distro
   boot.loader.grub.storePath = "/nix/nix/store"; # Little hack because grub doesn't know about subdir
   boot.loader.grub.enable = true;
   boot.loader.grub.devices = [ "nodev" ];
@@ -370,9 +366,25 @@ mv -v /etc/grub.d/11_nixos /etc/grub.d/09_nixos && update-grub
 
 Rebooting, you should see something like: ![NixOS/Debian dual booting on the same partition](NixOS_vs_Debian.png "NixOS/Debian dual booting on the same partition")
 
+##### Troubleshooting
+
+If you run until issues in the early stages of booting, you'll want to be able to drop into a shell in the initrd. For this you'll need to turn on
+
+``` nixos
+  boot.initrd.systemd.emergencyAccess = true;
+```
+
+For instance, nixos-generate-config sometimes fails to detect the correct list of kernel modules to load in the initrd. You might have to specifically those by hand in hardware-configuration.nix. Specifically, when trying this procedure on Ubuntu/Arch/Fedora VPS on Vultr, these 2 modules are sometimes missing:
+
+``` nixos
+boot.initrd.availableKernelModules = [ "ahci" "xhci_pci" "virtio_pci" /* These two are sometimes missing: */ "sr_mod" "virtio_blk" ];
+```
+
+Also, if you have a LUKS-encrypted home your setup will require some extra care.
+
 #### Fully scripted install
 
-... should be possible but is left as an exercise to the reader for now.
+Available at [<https://github.com/obadz/nixos-invade>](https://github.com/obadz/nixos-invade/tree/master).
 
 #### Dropping one distro
 
@@ -390,14 +402,23 @@ update-grub
 From NixOS:
 
 ``` bash
-cd /debian
+cd /host-root
 rm -rf !(boot|nix|nixos)
+
+# Cleanup boot, careful with that one
+# First edit /boot/efi/EFI/YOUR_HOST_DISTRO/grub.cfg to look for /nixos/boot/grub.cfg instead of /boot/grub.cfg
+# then:
+rm -rf /host-root/boot                                                                                                                                                                                                                                                             
 ```
 
 You will need to carve out/move SSH server keys if they were shared and also be careful if you were sharing a swap file. Clean up inside the /boot is possible but requires care.
 
-#### Notes on other tested combos
+#### Notes on tested combos
 
-- Alphine Linux on Vultr worked fine in dual boot but had no Kexec and couldn't share SSH keys with NixOS for some reason
+- Debian on Vultr works in 12/2026 out of the box
+- Ubuntu on Vultr works in 12/2026 with the added caveat that you must manually add sr_mod & virtio_blk to boot.initrd.availableKernelModules
+- ArchLinux on Vultr works in 12/2026 with the added caveats that you must manually add virtio_blk to boot.initrd.availableKernelModules and update-grub is replaced by grub-mkconfig -o /boot/grub/grub.cfg. Also for some reason pacman -S nix didn't work so had to install with curl\|bash.
+- Fedora on Vultr works in 12/2026 with the added caveats that you must manually add sr_mod & virtio_blk to boot.initrd.availableKernelModulesboot and update-grub is replaced by grub2-mkconfig -o /boot/grub2/grub.cfg. Also, the whole grub setup in Fedora seems to have an impedance mismatch with NixOS in the grub cfg you can't source the NixOS grub.cfg due to font issues. Instead you must use menuentry "NixOS" --id nixos { configfile (\$root)/nixos/boot/grub/grub.cfg } and, if you want to boot on NixOS by default: grub2-set-default nixos
+- Alphine Linux on Vultr worked fine in 12/2026 in dual boot but had no Kexec and couldn't share SSH keys with NixOS for some reason
 
 <a href="Category:Tutorial" class="wikilink" title="Category:Tutorial">Category:Tutorial</a>

@@ -72,7 +72,7 @@ From ArchWiki: currently the most feature rich. It is the only one of the three 
         user = "kodi";
       };
       default_session = {
-        command = "${pkgs.greetd.greetd}/bin/agreety --cmd sway";
+        command = "${pkgs.greetd}/bin/agreety --cmd sway";
       };
     };
   };

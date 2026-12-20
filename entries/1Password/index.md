@@ -12,12 +12,23 @@ If you're using <a href="NixOS" class="wikilink" title="NixOS">NixOS</a>, you ca
 
 ### Unlocking browser extensions
 
-The 1Password app can unlock your browser extension using a special [native messaging](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_messaging) process. This streamlines your 1Password experience: Once you unlock 1Password from your tray icon, your browser extensions will be unlocked as well.
+The 1Password desktop app can unlock the 1Password browser extension using [native messaging](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_messaging). Once you unlock 1Password (for example, from the tray icon), the extension in each supported browser is unlocked as well.
 
-This is automatically configured for <a href="Firefox" class="wikilink" title="Firefox">Firefox</a>, <a href="Chrome" class="wikilink" title="Chrome">Chrome</a>, and <a href="Brave" class="wikilink" title="Brave">Brave</a> browsers. However, <a href="Vivaldi" class="wikilink" title="Vivaldi">Vivaldi</a> and other custom Chrome-based browsers may not unlock when you unlock 1Password. If you find this to be the case, the solution is to set the `/etc/1password/custom_allowed_browsers` file as follows:
+This works automatically for <a href="Firefox" class="wikilink" title="Firefox">Firefox</a>, Chrome and Brave. Other browsers, such as <a href="Vivaldi" class="wikilink" title="Vivaldi">Vivaldi</a> or LibreWolf, may stay locked when you unlock 1Password. If this happens, run `ps -ef` while the browser is open to find the name of its process (for example, `vivaldi-bin` for Vivaldi or `librewolf` for LibreWolf). Then add that name to 1Password's list of allowed browsers, as described below for your NixOS release.
 
-- First, use `ps aux` to find the application name for the browser. For Vivaldi, this is `vivaldi-bin`
-- Add that binary name to `/etc/1password/custom_allowed_browsers`:
+#### NixOS 26.11 and later
+
+Add the name to the `programs._1password-gui.customAllowedBrowsers` option:
+
+``` nix
+{
+  programs._1password-gui.customAllowedBrowsers = [ "vivaldi-bin" "librewolf" ];
+}
+```
+
+#### Before NixOS 26.11
+
+Add the name to `/etc/1password/custom_allowed_browsers`, one name per line:
 
 ``` nix
 {
@@ -25,7 +36,7 @@ This is automatically configured for <a href="Firefox" class="wikilink" title="F
     "1password/custom_allowed_browsers" = {
       text = ''
         vivaldi-bin
-        wavebox
+        librewolf
       '';
       mode = "0755";
     };
